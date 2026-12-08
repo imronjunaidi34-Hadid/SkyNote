@@ -1,0 +1,10 @@
+{
+  "name": "Sky Note AI",
+  "short_name": "SkyNote",
+  "description": "Catatan, Agenda, Kerja Harian - Bisa Offline",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }]
+}
