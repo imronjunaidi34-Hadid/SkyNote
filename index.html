@@ -3,12 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sky Note AI - Offline</title>
-<!-- PWA OFFLINE - BARU! -->
+<title>Sky Note AI - Lengkap Offline</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f172a">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icon.png">
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
@@ -41,10 +39,9 @@ th{background:#0f172a;color:white}
 <div class="header">
 <h2 style="margin:0">Sky Note AI</h2>
 <p style="margin:4px 0;opacity:.8">Halo, Imron J. 👋</p>
-<span id="status">Cek...</span>
+<span id="status">Cek...</span><br>
 <button onclick="installApp()" id="btn-install" style="background:#22c55e;display:none;margin-top:8px">📲 INSTALL APLIKASI - Biar Bisa Offline!</button>
 </div>
-
 <div class="summary"><div><span style="color:#64748b;font-size:13px">Total Data</span><br><b id="total">0 Item</b><br><span style="font-size:12px">Catatan + Agenda + Kerja Harian</span></div><div style="font-size:28px">🌌</div></div>
 
 <!-- HOME -->
@@ -60,9 +57,17 @@ th{background:#0f172a;color:white}
 <div id="list"></div>
 </div>
 
-<!-- AGENDA -->
+<!-- AGENDA - DIPERBAIKI -->
 <div id="sec-agenda" class="section">
-<div style="padding:0 16px"><h3>📅 Agenda</h3><input id="ag-judul" placeholder="Agenda apa? Misal: Rapat"><input type="date" id="ag-tgl"><input type="time" id="ag-jam"><select id="ag-kat"><option>📝 Rapat</option><option>🛒 Belanja</option><option>👨‍👩‍👧 Keluarga</option><option>💼 Kerjaan</option><option>🎉 Acara</option></select><button onclick="simpanAgenda()" style="background:#f97316;width:100%;margin-top:10px">➕ SIMPAN AGENDA</button></div>
+<div style="padding:0 16px">
+<h3>📅 Agenda</h3>
+<input id="ag-judul" placeholder="Judul Agenda... Misal: Batas Pengumpulan Soal Diniyah">
+<input type="date" id="ag-tgl">
+<input type="time" id="ag-jam">
+<select id="ag-kat"><option>📝 Rapat</option><option>🛒 Belanja</option><option>👨‍👩‍👧 Keluarga</option><option>💼 Kerjaan</option><option>🎉 Acara</option></select>
+<textarea id="ag-ket" rows="2" placeholder="Keterangan... Misal: Soal Diniyah Kelas 2, 3 dikumpulno neng kantor"></textarea>
+<button onclick="simpanAgenda()" style="background:#f97316;width:100%;margin-top:10px">➕ SIMPAN AGENDA</button>
+</div>
 <div id="list-agenda"></div>
 </div>
 
@@ -105,7 +110,7 @@ th{background:#0f172a;color:white}
 <!-- CARI -->
 <div id="sec-cari" class="section"><div style="padding:0 16px"><h3>🔍 Cari Catatan</h3><input id="cariInput" oninput="cari()" placeholder="Ketik sing digoleki..."><div id="hasilCari"></div></div></div>
 <!-- PROFIL -->
-<div id="sec-profil" class="section"><div style="padding:0 16px;text-align:center"><div style="font-size:60px">👤</div><h3>Imron J.</h3><p>Sky Note AI - Bisa Offline<br>Online Iso, Offline Yo Iso<br>Kuota Entek Tetep Jalan!</p><button onclick="hapusSemua()" style="background:#ef4444">🗑️ Hapus Kabeh Data</button></div></div>
+<div id="sec-profil" class="section"><div style="padding:0 16px;text-align:center"><div style="font-size:60px">👤</div><h3>Imron J.</h3><p>Sky Note AI - Bisa Offline<br>Kuota Entek Tetep Jalan!</p><button onclick="hapusSemua()" style="background:#ef4444">🗑️ Hapus Kabeh Data</button></div></div>
 
 <div class="nav">
 <button id="btn-home" class="aktif" onclick="pindah('home')">🏠<br><span style="font-size:10px">Home</span></button>
@@ -116,12 +121,10 @@ th{background:#0f172a;color:white}
 </div>
 
 <script>
-// DAFTAR SERVICE WORKER - BIAR OFFLINE!
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').then(()=>console.log('SW OK - Offline Siap!')); }
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').then(()=>console.log('SW OK')); }
 let deferredPrompt;
 window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferredPrompt=e; document.getElementById('btn-install').style.display='block'; });
 function installApp(){ if(deferredPrompt){ deferredPrompt.prompt(); } else { alert("Pencet titik 3 Chrome > Tambahkan ke Layar Utama!"); } }
-
 function cek(){let s=document.getElementById('status');let bar=document.getElementById('offline-bar');if(navigator.onLine){s.innerText="🟢 ONLINE";s.className="online";bar.style.display='none'}else{s.innerText="🔴 OFFLINE - Tetep Iso!";s.className="offline";bar.style.display='block'}}
 window.addEventListener('online',cek);window.addEventListener('offline',cek);cek();
 document.getElementById('k-tgl').valueAsDate=new Date();
@@ -130,16 +133,17 @@ function pindah(n){ document.querySelectorAll('.section').forEach(e=>e.classList
 function proses(){ let j=document.getElementById('judul').value||"Catatanku"; let isi=document.getElementById('isi').value; if(!isi) return alert("Isi disik catatane!"); let kal=isi.split(/[.!?]+/).filter(x=>x.trim().length>5); document.getElementById('rangkuman-mini').innerText="📌 "+kal.slice(0,2).join('. ')+"."; let kata=[...new Set(isi.replace(/[.,!?]/g,'').split(' ').filter(w=>w.length>3))].slice(0,5); let h=`<b>⭐ ${j}</b><br>`; kata.forEach(k=>h+=`<span style="background:#8b5cf6;color:white;padding:6px 10px;border-radius:20px;display:inline-block;margin:3px">→ ${k}</span>`); document.getElementById('mindmap').innerHTML=h; }
 function rekam(){ if(!navigator.onLine) return alert("Rekam butuh internet! Nek offline, ngetik ae!"); const SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR) return alert("Pake Chrome ya!"); let r=new SR();r.lang='id-ID';r.onresult=e=>{document.getElementById('isi').value+=e.results[0][0].transcript};r.start(); }
 function tanya(){ let data=JSON.parse(localStorage.getItem('sky_final')||'[]'); if(!data.length) return alert("Durung ono catatan!"); let t=prompt("Takon opo?"); if(!t) return; alert("Jawaban:\n"+data[0].judul+" - "+data[0].isi.slice(0,200)); }
-function simpan(){ let j=document.getElementById('judul').value||"Tanpa Judul"; let isi=document.getElementById('isi').value; if(!isi) return alert("Isi disik!"); let data=JSON.parse(localStorage.getItem('sky_final')||'[]'); data.unshift({judul:j,isi:isi,tgl:new Date().toLocaleString('id-ID')}); localStorage.setItem('sky_final',JSON.stringify(data)); load(); alert("Kesimpen Offline! Aman!"); }
-function simpanAgenda(){ let j=document.getElementById('ag-judul').value; let t=document.getElementById('ag-tgl').value; let jam=document.getElementById('ag-jam').value; let k=document.getElementById('ag-kat').value; if(!j||!t) return alert("Isi Judul + Tanggal!"); let data=JSON.parse(localStorage.getItem('sky_agenda')||'[]'); data.unshift({judul:j,tgl:t,jam:jam,kat:k}); localStorage.setItem('sky_agenda',JSON.stringify(data)); loadAgenda(); alert("Agenda Kesimpen Offline!"); }
+function simpan(){ let j=document.getElementById('judul').value||"Tanpa Judul"; let isi=document.getElementById('isi').value; if(!isi) return alert("Isi disik!"); let data=JSON.parse(localStorage.getItem('sky_final')||'[]'); data.unshift({judul:j,isi:isi,tgl:new Date().toLocaleString('id-ID')}); localStorage.setItem('sky_final',JSON.stringify(data)); load(); alert("Kesimpen!"); }
+function simpanAgenda(){ let j=document.getElementById('ag-judul').value; let t=document.getElementById('ag-tgl').value; let jam=document.getElementById('ag-jam').value; let k=document.getElementById('ag-kat').value; let ket=document.getElementById('ag-ket').value; if(!j||!t) return alert("Isi Judul + Tanggal!"); let data=JSON.parse(localStorage.getItem('sky_agenda')||'[]'); data.unshift({judul:j,tgl:t,jam:jam,kat:k,ket:ket}); localStorage.setItem('sky_agenda',JSON.stringify(data)); document.getElementById('ag-judul').value=''; document.getElementById('ag-ket').value=''; loadAgenda(); alert("Agenda Kesimpen!"); }
 function setKet(teks){ document.getElementById('k-ket').value=teks; }
 function isiOtomatis(){ let j=document.getElementById('k-jenis').value; let ket=document.getElementById('k-ket'); if(j.includes('Sekolah')) ket.placeholder="Contoh: Mengajar Kelas 7A, 7B, 8, 9..."; else if(j.includes('Diniyah')) ket.placeholder="Contoh: Diniyah Kelas 2, 3..."; else if(j.includes('SPX')) ket.placeholder="Contoh: SPX GUDANG - Sortir paket..."; else ket.placeholder="Isi manual bebas... Misal: Ziarah Ampel / Korwilan / dll"; }
-function simpanKerja(){ let tgl=document.getElementById('k-tgl').value; let jenis=document.getElementById('k-jenis').value; let ket=document.getElementById('k-ket').value; if(!tgl||!ket) return alert("Isi Tanggal + Keterangan!"); let data=JSON.parse(localStorage.getItem('sky_kerja')||'[]'); data.push({tgl:tgl,jenis:jenis,ket:ket}); localStorage.setItem('sky_kerja',JSON.stringify(data)); document.getElementById('k-ket').value=""; tampilkanKerja(); alert("Kerja Kesimpen Offline!"); }
+function simpanKerja(){ let tgl=document.getElementById('k-tgl').value; let jenis=document.getElementById('k-jenis').value; let ket=document.getElementById('k-ket').value; if(!tgl||!ket) return alert("Isi Tanggal + Keterangan!"); let data=JSON.parse(localStorage.getItem('sky_kerja')||'[]'); data.push({tgl:tgl,jenis:jenis,ket:ket}); localStorage.setItem('sky_kerja',JSON.stringify(data)); document.getElementById('k-ket').value=""; tampilkanKerja(); alert("Kerja Kesimpen!"); }
 function tampilkanKerja(){ let data=JSON.parse(localStorage.getItem('sky_kerja')||'[]'); let fb=document.getElementById('f-bulan').value; let fj=document.getElementById('f-jenis').value; let filtered=data.filter(d=>{ if(fb && !d.tgl.startsWith(fb)) return false; if(fj!=="Semua" && d.jenis!==fj) return false; return true; }); let gabung={}; filtered.forEach(d=>{ if(!gabung[d.tgl]) gabung[d.tgl]=[]; gabung[d.tgl].push(d.jenis+" : "+d.ket); }); let html=`<table><tr><th>Tanggal</th><th>Kerja / Keterangan</th><th>Aksi</th></tr>`; Object.keys(gabung).sort().reverse().forEach(tgl=>{ html+=`<tr><td><b>${tgl}</b></td><td>${gabung[tgl].join('<br>---<br>')}</td><td><button onclick="hapusKerja('${tgl}')" style="background:#ef4444;padding:6px">Hapus</button></td></tr>`; }); html+=`</table><p style="font-size:12px">Total: ${Object.keys(gabung).length} hari kerja</p>`; document.getElementById('hasilKerja').innerHTML=html; load(); }
 function hapusKerja(tgl){ if(!confirm("Hapus kerja tanggal "+tgl+"?")) return; let data=JSON.parse(localStorage.getItem('sky_kerja')||'[]'); data=data.filter(d=>d.tgl!==tgl); localStorage.setItem('sky_kerja',JSON.stringify(data)); tampilkanKerja(); }
 function cetakPDF(){ tampilkanKerja(); setTimeout(()=>{ window.print(); },300); }
 function load(){ let c=JSON.parse(localStorage.getItem('sky_final')||'[]'); let a=JSON.parse(localStorage.getItem('sky_agenda')||'[]'); let k=JSON.parse(localStorage.getItem('sky_kerja')||'[]'); document.getElementById('total').innerText=(c.length+a.length+k.length)+" Item"; let h=""; c.forEach(n=>h+=`<div class="note-card"><b>${n.judul}</b><br><span style="font-size:13px;color:#475569">${n.isi.slice(0,100)}...</span></div>`); document.getElementById('list').innerHTML=h||"<p style='text-align:center;color:#94a3b8'>Durung ono catatan</p>"; }
-function loadAgenda(){ let data=JSON.parse(localStorage.getItem('sky_agenda')||'[]'); let h=""; data.forEach(a=>h+=`<div class="note-card"><b>${a.kat} ${a.judul}</b><br><small>📅 ${a.tgl} • ${a.jam||''}</small></div>`); document.getElementById('list-agenda').innerHTML=h||"<p style='text-align:center'>Durung ono agenda</p>"; load(); }
+function loadAgenda(){ let data=JSON.parse(localStorage.getItem('sky_agenda')||'[]'); let h=""; data.forEach((a,i)=>{ h+=`<div class="note-card" style="border-left:5px solid #f97316"><span style="background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:bold;display:inline-block">${a.kat||''}</span><div style="font-size:16px;font-weight:bold;margin-top:8px;line-height:1.3">${a.judul}</div>${a.ket?`<div style="font-size:13px;color:#475569;margin-top:4px">📝 ${a.ket}</div>`:''}<div style="font-size:12px;color:#94a3b8;margin-top:6px">📅 ${a.tgl} ${a.jam?'• ⏰ '+a.jam:''}</div><button onclick="hapusAgenda(${i})" style="background:#ef4444;padding:6px 10px;font-size:12px;margin-top:8px">Hapus</button></div>`; }); document.getElementById('list-agenda').innerHTML=h||"<p style='text-align:center'>Durung ono agenda</p>"; load(); }
+function hapusAgenda(i){ let d=JSON.parse(localStorage.getItem('sky_agenda')||'[]'); d.splice(i,1); localStorage.setItem('sky_agenda',JSON.stringify(d)); loadAgenda(); }
 function cari(){ let q=document.getElementById('cariInput').value.toLowerCase(); let data=JSON.parse(localStorage.getItem('sky_final')||'[]'); let h=""; data.filter(n=>n.judul.toLowerCase().includes(q)||n.isi.toLowerCase().includes(q)).forEach(n=>h+=`<div class="note-card"><b>${n.judul}</b><br>${n.isi.slice(0,100)}</div>`); document.getElementById('hasilCari').innerHTML=h||"<p>Gak ketemu</p>"; }
 function hapusSemua(){if(confirm("Hapus kabeh data?")){localStorage.clear();load();loadAgenda();tampilkanKerja();}}
 load();loadAgenda();tampilkanKerja();
