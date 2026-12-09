@@ -61,9 +61,11 @@ body.dark .kal-tgl.hari-ini{background:#f97316}
 .sholat-mini{background:linear-gradient(135deg,#0f5132,#198754);color:white;border-radius:14px;padding:8px 10px;margin:-25px 16px 10px;box-shadow:0 3px 10px rgba(0,0,0,.12);font-size:11px}
 .sholat-mini .row1{display:flex;justify-content:space-between;align-items:center;gap:6px}
 .sholat-mini .row2{display:flex;justify-content:space-between;gap:3px;margin-top:6px;text-align:center}
-.sholat-mini .row2 div{flex:1;background:rgba(255,255,255,.14);padding:4px 1px;border-radius:7px;line-height:1.3}
+.sholat-mini .row2 div{flex:1;background:rgba(255,255,255,.14);padding:4px 1px;border-radius:7px;line-height:1.3;transition:all .3s}
 .sholat-mini .row2 b{font-size:11px}
 .sholat-mini .row2 .terbit{background:rgba(255,255,255,.28)}
+.sholat-mini .row2 div.aktif-sholat{background:white !important;color:#0f5132 !important;box-shadow:0 0 0 2px #facc15,0 0 12px #facc15;font-weight:bold;transform:scale(1.06)}
+.sholat-mini .row2 div.aktif-sholat b{color:#0f5132}
 </style>
 </head>
 <body>
@@ -74,18 +76,18 @@ body.dark .kal-tgl.hari-ini{background:#f97316}
 <button onclick="installApp()" id="btn-install" style="background:#22c55e;display:none;margin-top:8px">📲 INSTALL APLIKASI - Biar Bisa Offline!</button>
 </div>
 
-<!-- JADWAL SHOLAT CILIK + TERBIT - PAJARAN -->
+<!-- JADWAL SHOLAT CILIK + TERBIT + NYALA + GPS OTOMATIS -->
 <div class="sholat-mini">
-  <div class="row1"><span><b>🕌 Pajaran, Malang</b> • <span id="sholatNext">Memuat...</span></span><button onclick="loadSholat()" style="background:rgba(255,255,255,.25);padding:4px 8px;font-size:10px">🔄</button></div>
+  <div class="row1"><span><b id="sholatLokasi">🕌 Pajaran, Malang</b> • <span id="sholatNext">Memuat...</span></span><button onclick="updateLokasiGPS();loadSholat()" style="background:rgba(255,255,255,.25);padding:4px 8px;font-size:10px">📍</button></div>
   <div class="row2">
-    <div>Subuh<br><b id="tSubuh">--:--</b></div>
-    <div class="terbit">🌅 Terbit<br><b id="tTerbit">--:--</b></div>
-    <div>Dzuhur<br><b id="tDzuhur">--:--</b></div>
-    <div>Ashar<br><b id="tAshar">--:--</b></div>
-    <div>Maghrib<br><b id="tMaghrib">--:--</b></div>
-    <div>Isya<br><b id="tIsya">--:--</b></div>
+    <div id="boxSubuh">Subuh<br><b id="tSubuh">--:--</b></div>
+    <div id="boxTerbit" class="terbit">🌅 Terbit<br><b id="tTerbit">--:--</b></div>
+    <div id="boxDzuhur">Dzuhur<br><b id="tDzuhur">--:--</b></div>
+    <div id="boxAshar">Ashar<br><b id="tAshar">--:--</b></div>
+    <div id="boxMaghrib">Maghrib<br><b id="tMaghrib">--:--</b></div>
+    <div id="boxIsya">Isya<br><b id="tIsya">--:--</b></div>
   </div>
-  <div style="text-align:center;margin-top:5px;opacity:.75;font-size:10px"><span id="sholatDate">Poncokusumo, Kab. Malang • Kemenag RI</span> • <span id="sholatStatus">🟢 Online</span></div>
+  <div style="text-align:center;margin-top:5px;opacity:.75;font-size:10px"><span id="sholatDate">Poncokusumo, Kab. Malang • Kemenag RI</span> • <span id="sholatStatus">🟢 Online</span> • <span style="cursor:pointer;text-decoration:underline" onclick="updateLokasiGPS()">📍 Update Lokasi</span></div>
 </div>
 
 <div id="sec-home" class="section show">
@@ -202,7 +204,36 @@ function isLibur(a){ return (a.kat && a.kat.includes('Libur')) || (a.judul && a.
 function cekLibur(tglStr){ let agenda=JSON.parse(localStorage.getItem('sky_agenda')||'[]'); return agenda.filter(a=>{ if(!isLibur(a)) return false; let dari=a.tgl; let sampai=a.tgl_sampai||a.tgl; return tglStr>=dari && tglStr<=sampai; }); }
 function cekKategoriLibur(){ let kat=document.getElementById('ag-kat').value; document.getElementById('box-sampai').style.display=kat.includes('Libur')?'block':'none'; if(!kat.includes('Libur')) document.getElementById('ag-tgl-sampai').value=''; }
 
-// === JADWAL SHOLAT CILIK + TERBIT - PAJARAN - ONLINE/OFFLINE ===
+// === JADWAL SHOLAT GPS OTOMATIS + TERBIT + NYALA ===
+let lokasiSholat = JSON.parse(localStorage.getItem('sky_lokasi')||'null') || {lat:-8.0312, lon:112.7800, nama:'Pajaran, Poncokusumo, Kab. Malang'};
+function updateLokasiGPS(){
+  if(!navigator.geolocation) return;
+  document.getElementById('sholatLokasi').textContent = '📍 Nyari lokasi...';
+  navigator.geolocation.getCurrentPosition(async (pos)=>{
+    let lat = pos.coords.latitude;
+    let lon = pos.coords.longitude;
+    let nama = 'Lokasi Saiki';
+    try{
+      let r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=id`);
+      let j = await r.json();
+      let kota = j.city || j.locality || '';
+      let kec = j.principalSubdivision || '';
+      nama = (kota ? kota + ', ' : '') + kec;
+      if(!nama) nama = 'Lokasi Saiki';
+    }catch(e){ nama = 'Lokasi Saiki'; }
+    // Nek geser e adoh (luweh 1km), baru update jadwal
+    let jarak = Math.sqrt(Math.pow((lat-lokasiSholat.lat)*111,2)+Math.pow((lon-lokasiSholat.lon)*111,2));
+    if(jarak > 1 || !localStorage.getItem('sky_lokasi')){
+      lokasiSholat = {lat:lat, lon:lon, nama:nama};
+      localStorage.setItem('sky_lokasi', JSON.stringify(lokasiSholat));
+      localStorage.removeItem('sky_sholat');
+    }
+    loadSholat();
+  }, ()=>{
+    document.getElementById('sholatLokasi').textContent = '🕌 ' + lokasiSholat.nama.split(',')[0];
+  }, {enableHighAccuracy:true, timeout:8000, maximumAge:600000});
+}
+
 async function loadSholat(){
   const clean = s => s.slice(0,5);
   function tampilkan(t, hijri, greg, sumber){
@@ -212,7 +243,8 @@ async function loadSholat(){
     document.getElementById('tAshar').textContent = clean(t.Asr);
     document.getElementById('tMaghrib').textContent = clean(t.Maghrib);
     document.getElementById('tIsya').textContent = clean(t.Isha);
-    document.getElementById('sholatDate').textContent = 'Poncokusumo, Kab. Malang • ' + hijri + ' • ' + greg;
+    document.getElementById('sholatLokasi').textContent = '🕌 ' + lokasiSholat.nama.split(',')[0];
+    document.getElementById('sholatDate').textContent = lokasiSholat.nama + ' • ' + hijri;
     document.getElementById('sholatStatus').textContent = sumber;
     const now = new Date();
     const list = [['Subuh',t.Fajr],['Dzuhur',t.Dhuhr],['Ashar',t.Asr],['Maghrib',t.Maghrib],['Isya',t.Isha]];
@@ -228,23 +260,40 @@ async function loadSholat(){
       }
     }
     if(!ketemu) document.getElementById('sholatNext').textContent = 'Berikutnya: Subuh sesuk ' + clean(t.Fajr);
+    document.querySelectorAll('.row2 div').forEach(d=>d.classList.remove('aktif-sholat'));
+    function jamKeMenit(s){ let [hh,mm]=s.slice(0,5).split(':'); return parseInt(hh)*60+parseInt(mm); }
+    let menitNow = now.getHours()*60+now.getMinutes();
+    let listAktif = [['boxSubuh',t.Fajr],['boxDzuhur',t.Dhuhr],['boxAshar',t.Asr],['boxMaghrib',t.Maghrib],['boxIsya',t.Isha]];
+    let aktif = 'boxIsya';
+    for(let i=0;i<listAktif.length;i++){
+      let jamIni = jamKeMenit(listAktif[i][1]);
+      let jamBerikut = listAktif[i+1] ? jamKeMenit(listAktif[i+1][1]) : 24*60;
+      if(menitNow >= jamIni && menitNow < jamBerikut){ aktif = listAktif[i][0]; break; }
+      if(menitNow < jamKeMenit(listAktif[0][1])) aktif = 'boxIsya';
+    }
+    let elAktif = document.getElementById(aktif);
+    if(elAktif) elAktif.classList.add('aktif-sholat');
   }
   let simpanan = JSON.parse(localStorage.getItem('sky_sholat')||'null');
   let tglHariIni = new Date().toISOString().slice(0,10);
-  if(simpanan && simpanan.tgl === tglHariIni){ tampilkan(simpanan.timings, simpanan.hijri, simpanan.greg, '📴 Offline'); }
+  if(simpanan && simpanan.tgl === tglHariIni && simpanan.lokasi === lokasiSholat.nama){
+    tampilkan(simpanan.timings, simpanan.hijri, simpanan.greg, '📴 Offline');
+  }
   if(navigator.onLine){
     try{
-      const res = await fetch('https://api.aladhan.com/v1/timings?latitude=-8.0312&longitude=112.7800&method=20');
+      const res = await fetch(`https://api.aladhan.com/v1/timings?latitude=${lokasiSholat.lat}&longitude=${lokasiSholat.lon}&method=20`);
       const data = await res.json();
       let hijri = data.data.date.hijri.day + ' ' + data.data.date.hijri.month.en + ' ' + data.data.date.hijri.year + ' H';
       let greg = data.data.date.gregorian.date;
-      localStorage.setItem('sky_sholat', JSON.stringify({tgl: tglHariIni, timings: data.data.timings, hijri: hijri, greg: greg}));
+      localStorage.setItem('sky_sholat', JSON.stringify({tgl: tglHariIni, lokasi: lokasiSholat.nama, timings: data.data.timings, hijri: hijri, greg: greg}));
       tampilkan(data.data.timings, hijri, greg, '🟢 Online');
-    }catch(e){ if(!simpanan) document.getElementById('sholatNext').textContent = 'Gagal - Pencet 🔄'; }
+    }catch(e){ if(!simpanan) document.getElementById('sholatNext').textContent = 'Gagal - Pencet 📍'; }
   }
 }
+updateLokasiGPS();
 loadSholat();
 setInterval(loadSholat, 60000);
+setInterval(updateLokasiGPS, 10*60*1000);
 
 // DASHBOARD PANAH
 let dashboardOffset=0;
