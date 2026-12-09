@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sky Note AI - Keterangan Opsional</title>
+<title>Sky Note AI - Dropdown Berwarna</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f172a">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -30,11 +30,7 @@ table{width:100%;border-collapse:collapse;background:white;border-radius:12px;ov
 th,td{border:1px solid #e2e8f0;padding:8px;font-size:12px;text-align:left}
 th{background:#0f172a;color:white}
 .flex{display:flex;gap:8px}
-.chip{padding:8px 10px;font-size:12px;border-radius:20px}
-.chip-jam{padding:10px 14px;font-size:13px;border-radius:20px;border:2px solid transparent}
-.chip-jam.aktif{border-color:white;box-shadow:0 0 0 2px #0f172a}
 #offline-bar{display:none;background:#f59e0b;color:white;text-align:center;padding:8px;font-size:13px;font-weight:bold}
-.rekap-box{background:white;margin:10px 0;padding:14px;border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,.06);border-left:5px solid #0f766e}
 .kalender-box{background:white;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 .kal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
 .kal-hari{font-size:11px;font-weight:bold;color:#64748b;padding:6px 0}
@@ -50,8 +46,11 @@ th{background:#0f172a;color:white}
 .teks-spx{color:#ea580c;font-weight:bold}.teks-sekolah{color:#2563eb;font-weight:bold}.teks-diniyah{color:#0f766e;font-weight:bold}.teks-lainnya{color:#64748b;font-weight:bold}.teks-agenda{color:#ef4444;font-weight:bold}.teks-libur{color:#a855f7;font-weight:bold}
 .backup-box{background:white;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.06);border-left:5px solid #2563eb;text-align:left}
 .dashboard-box{background:white;border-radius:16px;padding:14px;margin:0 16px 10px;box-shadow:0 2px 8px rgba(0,0,0,.06);border-left:5px solid #f97316}
+/* DROPDOWN BERWARNA */
+select.warna{color:white;font-weight:bold;border:none}
+select.warna option{color:black;background:white}
 body.dark{background:#0f172a;color:#e2e8f0}
-body.dark .summary,body.dark .note-card,body.dark .kalender-box,body.dark .rekap-box,body.dark .dashboard-box,body.dark .backup-box{background:#1e293b;color:#e2e8f0}
+body.dark .summary,body.dark .note-card,body.dark .kalender-box,body.dark .dashboard-box,body.dark .backup-box{background:#1e293b;color:#e2e8f0}
 body.dark .nav{background:#1e293b}
 body.dark .nav button{color:#e2e8f0}
 body.dark input,body.dark textarea,body.dark select{background:#334155;color:white;border-color:#475569}
@@ -82,7 +81,6 @@ body.dark .kal-tgl.hari-ini{background:#f97316}
 <div id="list"></div>
 </div>
 
-<!-- AGENDA - KETERANGAN OPSIONAL -->
 <div id="sec-agenda" class="section">
 <div style="padding:0 16px">
 <h3>📅 Agenda</h3>
@@ -91,8 +89,7 @@ body.dark .kal-tgl.hari-ini{background:#f97316}
 <input type="date" id="ag-tgl">
 <div id="box-sampai" style="display:none;background:#faf5ff;padding:10px;border-radius:12px;border:1px dashed #a855f7;margin-top:8px"><b style="color:#6b21a8;font-size:13px">🏖️ Sampai Tanggal (Khusus Libur):</b><input type="date" id="ag-tgl-sampai"></div>
 <select id="ag-kat" onchange="cekKategoriLibur()"><option>📝 Rapat</option><option>🛒 Belanja</option><option>👨‍👩‍👧 Keluarga</option><option>💼 Kerjaan</option><option>🎉 Acara</option><option>🏖️ Libur</option></select>
-<textarea id="ag-ket" rows="2" placeholder="Keterangan (Opsional) - Boleh dikosongi... Contoh: Rapat neng Balai Desa"></textarea>
-<span style="font-size:11px;color:#94a3b8">💡 Nek dikosongi, keterangan gak bakal metu neng list. Nek diisi, baru metu!</span>
+<textarea id="ag-ket" rows="2" placeholder="Keterangan (Opsional) - Boleh dikosongi..."></textarea>
 <button id="btn-simpan-agenda" onclick="simpanAgenda()" style="background:#f97316;width:100%;margin-top:10px">➕ SIMPAN AGENDA</button>
 <button id="btn-batal-edit-agenda" onclick="batalEditAgenda()" style="background:#64748b;width:100%;margin-top:8px;display:none">❌ Batal Edit</button>
 </div>
@@ -116,27 +113,30 @@ body.dark .kal-tgl.hari-ini{background:#f97316}
 <b>Tanggal:</b><input type="date" id="k-tgl">
 <b>Jenis Kerja / Masuk:</b>
 <select id="k-jenis" onchange="isiOtomatis()"><option>📦 SPX (GUDANG)</option><option>🏫 Sekolah</option><option>🕌 Diniyah</option><option>💼 Lainnya (Isi Manual)</option></select>
-<b>⏰ Jam Masuk (Otomatis + Bisa Manual):</b>
-<div id="jam-cepet" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div>
-<input type="time" id="k-jam" value="03:00" onchange="tandaiManual()">
-<p style="font-size:11px;color:#64748b;margin:4px 0 0;line-height:1.5" id="jam-info">💡 SPX = 03:00 • Pencet tombol jam neng nduwur, opo ubah manual!</p>
+<!-- JAM DROPDOWN BERWARNA - BARU! -->
+<b>⏰ Jam Masuk:</b>
+<select id="k-jam" class="warna" onchange="cekJamManual()"></select>
+<input type="time" id="k-jam-manual" style="display:none" onchange="document.getElementById('k-jam').value='MANUAL'">
+<p style="font-size:11px;color:#64748b;margin:4px 0 0" id="jam-info">SPX = 03:00 • Sekolah = 07:00 / 08:35 / 12:00 / 12:30 • Diniyah = 17:35 / 18:00</p>
 <b>Keterangan / Lokasi:</b>
 <textarea id="k-ket" rows="2" placeholder="Contoh: SPX GUDANG - Sortir paket..."></textarea>
-<p style="font-size:12px;margin-bottom:4px">⚡ Pilih Cepet:</p>
-<div style="display:flex;flex-wrap:wrap;gap:6px">
-<button class="chip" onclick="setKet('Mengajar Kelas 7A')" style="background:#2563eb">Kelas 7A</button>
-<button class="chip" onclick="setKet('Mengajar Kelas 7B')" style="background:#2563eb">Kelas 7B</button>
-<button class="chip" onclick="setKet('Mengajar Kelas 8')" style="background:#2563eb">Kelas 8</button>
-<button class="chip" onclick="setKet('Mengajar Kelas 9')" style="background:#2563eb">Kelas 9</button>
-<button class="chip" onclick="setKet('Diniyah Kelas 2')" style="background:#0f766e">Diniyah Kls 2</button>
-<button class="chip" onclick="setKet('Diniyah Kelas 3')" style="background:#0f766e">Diniyah Kls 3</button>
-<button class="chip" onclick="setKet('SPX GUDANG - Sortir / Loading Paket')" style="background:#ea580c">SPX Gudang</button>
-<button class="chip" onclick="document.getElementById('k-ket').value='';document.getElementById('k-ket').focus()" style="background:#64748b">✏️ Isi Manual</button>
-</div>
+<!-- PILIH CEPET DROPDOWN BERWARNA - BARU! -->
+<b>⚡ Pilih Cepet:</b>
+<select id="k-cepet" class="warna" onchange="pilihCepet()" style="background:#64748b">
+<option value="">⚡ Pilih Cepet...</option>
+<option value="Mengajar Kelas 7A">🏫 Mengajar Kelas 7A</option>
+<option value="Mengajar Kelas 7B">🏫 Mengajar Kelas 7B</option>
+<option value="Mengajar Kelas 8">🏫 Mengajar Kelas 8</option>
+<option value="Mengajar Kelas 9">🏫 Mengajar Kelas 9</option>
+<option value="Diniyah Kelas 2">🕌 Diniyah Kelas 2</option>
+<option value="Diniyah Kelas 3">🕌 Diniyah Kelas 3</option>
+<option value="SPX GUDANG - Sortir / Loading Paket">📦 SPX GUDANG - Sortir / Loading Paket</option>
+<option value="MANUAL">✏️ Isi Manual (Kosongi)</option>
+</select>
 <button onclick="simpanKerja()" style="background:#0f766e;width:100%;margin-top:12px">+ SIMPAN KERJA</button>
 <hr>
 <div class="flex"><div style="flex:1"><b>Filter Bulan:</b><input type="month" id="f-bulan"></div><div style="flex:1"><b>Filter Jenis:</b><select id="f-jenis"><option value="Semua">Semua</option><option>📦 SPX (GUDANG)</option><option>🏫 Sekolah</option><option>🕌 Diniyah</option><option>💼 Lainnya (Isi Manual)</option></select></div></div>
-<button onclick="tampilkanKerja()" style="background:#2563eb;width:100%;margin-top:10px">TAMPILKAN + REKAP</button>
+<button onclick="tampilkanKerja()" style="background:#2563eb;width:100%;margin-top:10px">TAMPILKAN</button>
 </div>
 <div id="hasilKerja" style="padding:0 16px"></div>
 </div>
@@ -145,7 +145,7 @@ body.dark .kal-tgl.hari-ini{background:#f97316}
 
 <div id="sec-profil" class="section">
 <div style="padding:0 16px;text-align:center">
-<div style="font-size:60px">👤</div><h3>Imron J.</h3><p>Sky Note AI - Keterangan Opsional</p>
+<div style="font-size:60px">👤</div><h3>Imron J.</h3><p>Sky Note AI - Dropdown Berwarna</p>
 <div style="display:flex;gap:8px;justify-content:center"><button onclick="toggleGelap()" style="background:#0f172a">🌙 Mode Gelap: <span id="label-gelap">Mati</span></button><button onclick="pindah('home')" style="background:#f97316">🏠 Cek Jadwal Dino Iki</button></div>
 <div class="backup-box" style="margin-top:12px">
 <h3 style="margin:0 0 6px">📤 BACKUP / RESTORE DATA</h3>
@@ -209,13 +209,14 @@ let editIndexAgenda=-1;
 function simpanAgenda(){ let j=document.getElementById('ag-judul').value; let t=document.getElementById('ag-tgl').value; let k=document.getElementById('ag-kat').value; let ket=document.getElementById('ag-ket').value.trim()||""; let sampai=document.getElementById('ag-tgl-sampai').value||""; if(!j||!t) return alert("Isi Judul + Tanggal!"); if(k.includes('Libur') && sampai && sampai<t) return alert("Tanggal Sampai gak boleh sebelum Tanggal Mulai!"); let data=JSON.parse(localStorage.getItem('sky_agenda')||'[]'); let objBaru={judul:j,tgl:t,tgl_sampai:k.includes('Libur')?(sampai||t):"",jam:"",kat:k,ket:ket,selesai:false}; if(editIndexAgenda>=0){ let lama=data[editIndexAgenda]; objBaru.selesai=lama.selesai; data[editIndexAgenda]=objBaru; alert("Agenda Diedit!"); } else { data.push(objBaru); alert(k.includes('Libur')?"🏖️ Libur Kesimpen! Otomatis metu neng Kalender Kerja!":"Agenda Kesimpen!"); } localStorage.setItem('sky_agenda',JSON.stringify(data)); batalEditAgenda(); loadAgenda(); renderKalenderKerja(); updateDashboard(); }
 function editAgenda(i){ let d=JSON.parse(localStorage.getItem('sky_agenda')||'[]'); let a=d[i]; document.getElementById('ag-judul').value=a.judul; document.getElementById('ag-tgl').value=a.tgl; document.getElementById('ag-kat').value=a.kat; document.getElementById('ag-ket').value=a.ket||''; document.getElementById('ag-tgl-sampai').value=a.tgl_sampai||''; cekKategoriLibur(); editIndexAgenda=i; document.getElementById('btn-simpan-agenda').innerText="💾 SIMPAN EDIT AGENDA"; document.getElementById('btn-simpan-agenda').style.background="#f59e0b"; document.getElementById('btn-batal-edit-agenda').style.display='block'; pindah('agenda'); window.scrollTo(0,0); }
 function batalEditAgenda(){ editIndexAgenda=-1; document.getElementById('ag-judul').value=''; document.getElementById('ag-ket').value=''; document.getElementById('ag-tgl-sampai').value=''; document.getElementById('box-sampai').style.display='none'; document.getElementById('btn-simpan-agenda').innerText="➕ SIMPAN AGENDA"; document.getElementById('btn-simpan-agenda').style.background="#f97316"; document.getElementById('btn-batal-edit-agenda').style.display='none'; }
-function setKet(teks){ document.getElementById('k-ket').value=teks; }
-function setJam(jam){ document.getElementById('k-jam').value=jam; tandaiJamAktif(); }
-function tandaiManual(){ tandaiJamAktif(); }
-function tandaiJamAktif(){ let jam=document.getElementById('k-jam').value; document.querySelectorAll('.chip-jam').forEach(b=>{ if(b.dataset.jam===jam) b.classList.add('aktif'); else b.classList.remove('aktif'); }); }
-function isiOtomatis(){ let j=document.getElementById('k-jenis').value; let ket=document.getElementById('k-ket'); let jamBox=document.getElementById('jam-cepet'); let info=document.getElementById('jam-info'); let jamInput=document.getElementById('k-jam'); let warna='#64748b'; let jamList=[]; if(j.includes('SPX')){ jamList=['03:00']; warna='#ea580c'; ket.placeholder="Contoh: SPX GUDANG - Sortir paket..."; info.innerText="💡 SPX = 03:00 • Pencet tombol 03:00, opo ubah manual!"; } else if(j.includes('Sekolah')){ jamList=['07:00','08:35','12:00','12:30']; warna='#2563eb'; ket.placeholder="Contoh: Mengajar Kelas 7A..."; info.innerText="💡 Sekolah = 07:00 / 08:35 / 12:00 / 12:30"; } else if(j.includes('Diniyah')){ jamList=['17:35','18:00']; warna='#0f766e'; ket.placeholder="Contoh: Diniyah Kelas 2..."; info.innerText="💡 Diniyah = 17:35 / 18:00"; } else { jamList=['08:00']; warna='#64748b'; ket.placeholder="Isi manual..."; info.innerText="💡 Lainnya = Ubah manual!"; } jamInput.value=jamList[0]; let html=''; jamList.forEach(jam=>{ html+=`<button class="chip-jam" data-jam="${jam}" onclick="setJam('${jam}')" style="background:${warna}">⏰ ${jam}</button>`; }); html+=`<button class="chip-jam" onclick="document.getElementById('k-jam').focus()" style="background:#0f172a">✏️ Manual</button>`; jamBox.innerHTML=html; tandaiJamAktif(); }
-function simpanKerja(){ let tgl=document.getElementById('k-tgl').value; let jenis=document.getElementById('k-jenis').value; let jam=document.getElementById('k-jam').value||"03:00"; let ket=document.getElementById('k-ket').value; if(!tgl||!ket) return alert("Isi Tanggal + Keterangan!"); let libur=cekLibur(tgl); if(libur.length>0 && !confirm(`⚠️ Tanggal ${tgl} iku LIBUR: ${libur.map(l=>l.judul).join(', ')}\nTetep simpan kerja?`)) return; let data=JSON.parse(localStorage.getItem('sky_kerja')||'[]'); data.push({tgl:tgl,jenis:jenis,jam:jam,ket:ket}); localStorage.setItem('sky_kerja',JSON.stringify(data)); document.getElementById('k-ket').value=""; tampilkanKerja(); renderKalenderKerja(); updateDashboard(); alert(`Kerja Kesimpen! ${jenis} Jam ${jam}`); }
-function tampilkanKerja(){ let data=JSON.parse(localStorage.getItem('sky_kerja')||'[]'); let fb=document.getElementById('f-bulan').value; let fj=document.getElementById('f-jenis').value; let filtered=data.filter(d=>{ if(fb && !d.tgl.startsWith(fb)) return false; if(fj!=="Semua" && d.jenis!==fj) return false; return true; }); let dataBulan=data.filter(d=>{ if(fb && !d.tgl.startsWith(fb)) return false; return true; }); let gabung={}; filtered.forEach(d=>{ if(!gabung[d.tgl]) gabung[d.tgl]=[]; gabung[d.tgl].push(`<span class="${kelasTeksKerja(d.jenis)}">${d.jenis}</span> ${d.jam?`(${d.jam})`:''} : ${d.ket}`); }); let tanggalUrut=Object.keys(gabung).sort((a,b)=>a.localeCompare(b)); let hitung={}; let totalHari=new Set(); dataBulan.forEach(d=>{ totalHari.add(d.tgl); if(!hitung[d.jenis]) hitung[d.jenis]=0; hitung[d.jenis]++; }); let spx=hitung['📦 SPX (GUDANG)']||0; let sekolah=hitung['🏫 Sekolah']||0; let diniyah=hitung['🕌 Diniyah']||0; let lain=hitung['💼 Lainnya (Isi Manual)']||0; let namaBulan=fb?new Date(fb+'-01').toLocaleString('id-ID',{month:'long',year:'numeric'}):'Semua Bulan'; let rekap=`<div class="rekap-box"><h3 style="margin:0 0 8px">📊 REKAP ${namaBulan.toUpperCase()}</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><div style="background:#fff7ed;border:1px solid #fed7aa;padding:10px;border-radius:12px;flex:1;text-align:center"><b style="font-size:22px;color:#ea580c">${spx}</b><br><span style="font-size:11px">📦 SPX</span></div><div style="background:#eff6ff;border:1px solid #bfdbfe;padding:10px;border-radius:12px;flex:1;text-align:center"><b style="font-size:22px;color:#2563eb">${sekolah}</b><br><span style="font-size:11px">🏫 Sekolah</span></div><div style="background:#f0fdfa;border:1px solid #99f6e4;padding:10px;border-radius:12px;flex:1;text-align:center"><b style="font-size:22px;color:#0f766e">${diniyah}</b><br><span style="font-size:11px">🕌 Diniyah</span></div><div style="background:#f8fafc;border:1px solid #e2e8f0;padding:10px;border-radius:12px;flex:1;text-align:center"><b style="font-size:22px;color:#475569">${lain}</b><br><span style="font-size:11px">💼 Lainnya</span></div></div><p style="margin:10px 0 0;font-size:13px"><b>Total: ${totalHari.size} Hari Kerja</b> • Total Input: ${dataBulan.length} Kegiatan</p></div>`; let html=rekap+`<table><tr><th>Tanggal</th><th>Kerja / Keterangan</th><th>Aksi</th></tr>`; tanggalUrut.forEach(tgl=>{ html+=`<tr><td><b>${tgl}</b></td><td>${gabung[tgl].join('<br>---<br>')}</td><td><button onclick="hapusKerja('${tgl}')" style="background:#ef4444;padding:6px">Hapus</button></td></tr>`; }); html+=`</table><p style="font-size:12px">Total: ${tanggalUrut.length} hari kerja - Urut tanggal 01 -> 31</p>`; document.getElementById('hasilKerja').innerHTML=html; load(); }
+// DROPDOWN BERWARNA - JAM + PILIH CEPET
+function warnaJenis(){ let j=document.getElementById('k-jenis').value; if(j.includes('SPX')) return '#ea580c'; if(j.includes('Sekolah')) return '#2563eb'; if(j.includes('Diniyah')) return '#0f766e'; return '#64748b'; }
+function isiOtomatis(){ let j=document.getElementById('k-jenis').value; let ket=document.getElementById('k-ket'); let jamSel=document.getElementById('k-jam'); let warna=warnaJenis(); let jamList=[]; if(j.includes('SPX')){ jamList=['03:00']; ket.placeholder="Contoh: SPX GUDANG - Sortir paket..."; } else if(j.includes('Sekolah')){ jamList=['07:00','08:35','12:00','12:30']; ket.placeholder="Contoh: Mengajar Kelas 7A..."; } else if(j.includes('Diniyah')){ jamList=['17:35','18:00']; ket.placeholder="Contoh: Diniyah Kelas 2..."; } else { jamList=['08:00']; ket.placeholder="Isi manual..."; } jamSel.innerHTML=''; jamList.forEach(jam=>{ let o=document.createElement('option'); o.value=jam; o.text='⏰ '+jam; jamSel.appendChild(o); }); let oM=document.createElement('option'); oM.value='MANUAL'; oM.text='✏️ Manual...'; jamSel.appendChild(oM); jamSel.style.background=warna; document.getElementById('k-jam-manual').style.display='none'; }
+function cekJamManual(){ let jamSel=document.getElementById('k-jam'); let manual=document.getElementById('k-jam-manual'); if(jamSel.value==='MANUAL'){ manual.style.display='block'; manual.focus(); jamSel.style.background='#0f172a'; } else { manual.style.display='none'; jamSel.style.background=warnaJenis(); } }
+function getJamAkhir(){ let jamSel=document.getElementById('k-jam').value; if(jamSel==='MANUAL'){ return document.getElementById('k-jam-manual').value||"08:00"; } return jamSel; }
+function pilihCepet(){ let v=document.getElementById('k-cepet').value; let sel=document.getElementById('k-cepet'); if(v==='MANUAL'){ document.getElementById('k-ket').value=''; document.getElementById('k-ket').focus(); sel.style.background='#64748b'; return; } if(!v){ sel.style.background='#64748b'; return; } document.getElementById('k-ket').value=v; if(v.includes('Mengajar')) sel.style.background='#2563eb'; else if(v.includes('Diniyah')) sel.style.background='#0f766e'; else if(v.includes('SPX')) sel.style.background='#ea580c'; else sel.style.background='#64748b'; }
+function simpanKerja(){ let tgl=document.getElementById('k-tgl').value; let jenis=document.getElementById('k-jenis').value; let jam=getJamAkhir(); let ket=document.getElementById('k-ket').value; if(!tgl||!ket) return alert("Isi Tanggal + Keterangan!"); let libur=cekLibur(tgl); if(libur.length>0 && !confirm(`⚠️ Tanggal ${tgl} iku LIBUR: ${libur.map(l=>l.judul).join(', ')}\nTetep simpan kerja?`)) return; let data=JSON.parse(localStorage.getItem('sky_kerja')||'[]'); data.push({tgl:tgl,jenis:jenis,jam:jam,ket:ket}); localStorage.setItem('sky_kerja',JSON.stringify(data)); document.getElementById('k-ket').value=""; document.getElementById('k-cepet').value=""; document.getElementById('k-cepet').style.background='#64748b'; tampilkanKerja(); renderKalenderKerja(); updateDashboard(); alert(`Kerja Kesimpen! ${jenis} Jam ${jam}`); }
+function tampilkanKerja(){ let data=JSON.parse(localStorage.getItem('sky_kerja')||'[]'); let fb=document.getElementById('f-bulan').value; let fj=document.getElementById('f-jenis').value; let filtered=data.filter(d=>{ if(fb && !d.tgl.startsWith(fb)) return false; if(fj!=="Semua" && d.jenis!==fj) return false; return true; }); let gabung={}; filtered.forEach(d=>{ if(!gabung[d.tgl]) gabung[d.tgl]=[]; gabung[d.tgl].push(`<span class="${kelasTeksKerja(d.jenis)}">${d.jenis}</span> ${d.jam?`(${d.jam})`:''} : ${d.ket}`); }); let tanggalUrut=Object.keys(gabung).sort((a,b)=>a.localeCompare(b)); let html=`<table><tr><th>Tanggal</th><th>Kerja / Keterangan</th><th>Aksi</th></tr>`; tanggalUrut.forEach(tgl=>{ html+=`<tr><td><b>${tgl}</b></td><td>${gabung[tgl].join('<br>---<br>')}</td><td><button onclick="hapusKerja('${tgl}')" style="background:#ef4444;padding:6px">Hapus</button></td></tr>`; }); html+=`</table><p style="font-size:12px">Total: ${tanggalUrut.length} hari kerja - Urut tanggal 01 -> 31</p>`; document.getElementById('hasilKerja').innerHTML=html; load(); }
 function hapusKerja(tgl){ if(!confirm("Hapus kerja tanggal "+tgl+"?")) return; let data=JSON.parse(localStorage.getItem('sky_kerja')||'[]'); data=data.filter(d=>d.tgl!==tgl); localStorage.setItem('sky_kerja',JSON.stringify(data)); tampilkanKerja(); renderKalenderKerja(); updateDashboard(); }
 function load(){ let c=JSON.parse(localStorage.getItem('sky_final')||'[]'); let a=JSON.parse(localStorage.getItem('sky_agenda')||'[]'); let k=JSON.parse(localStorage.getItem('sky_kerja')||'[]'); document.getElementById('total').innerText=(c.length+a.length+k.length)+" Item"; let h=""; c.forEach((n,i)=>{ h+=`<div class="note-card"><b>${n.judul}</b><br><span style="font-size:13px;color:#475569">${n.isi.slice(0,100)}...</span><br><small style="color:#94a3b8">${n.tgl||''}</small><div style="display:flex;gap:8px;margin-top:8px"><button onclick="editCatatan(${i})" style="background:#f59e0b;padding:8px 12px;font-size:12px;flex:1">✏️ Edit</button><button onclick="hapusCatatan(${i})" style="background:#ef4444;padding:8px 12px;font-size:12px;flex:1">🗑️ Hapus</button></div></div>`; }); document.getElementById('list').innerHTML=h||"<p style='text-align:center;color:#94a3b8'>Durung ono catatan</p>"; }
 function hapusCatatan(i){ if(!confirm("Hapus catatan iki?")) return; let d=JSON.parse(localStorage.getItem('sky_final')||'[]'); d.splice(i,1); localStorage.setItem('sky_final',JSON.stringify(d)); load(); }
