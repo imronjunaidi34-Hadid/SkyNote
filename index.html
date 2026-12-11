@@ -96,6 +96,18 @@ body.dark .kal-tgl.libur-nasional{background:#ef4444 !important}
 .neptu-mini b{font-size:13px}
 .neptu-mini .isi{font-size:12px;line-height:1.6;color:#475569;margin-top:4px}
 .neptu-mini .isi b{color:#0f172a;font-size:12px}
+/* CUACA - VERSI LEGA 100% REAL - FONT CILIK - UPDATE 30 MENIT */
+.cuaca-card{background:white;border-radius:12px;padding:9px 11px;margin:8px 16px 8px;box-shadow:0 1px 5px rgba(0,0,0,.05);border-left:3px solid #38bdf8;text-align:left}
+.cuaca-card .c-judul{font-size:11px;font-weight:bold;color:#0f172a;letter-spacing:.3px}
+.cuaca-card .c-suhu{font-size:15px;font-weight:bold;color:#0f172a;margin:3px 0 2px}
+.cuaca-card .c-suhu span{font-weight:normal;font-size:12px;color:#475569}
+.cuaca-card .c-detail{font-size:11px;color:#475569;line-height:1.5}
+.cuaca-card .c-warn{background:#fef9c3;color:#854d0e;font-size:11px;padding:5px 7px;border-radius:7px;margin-top:5px;line-height:1.4}
+body.dark .cuaca-card{background:#1e293b;color:#e2e8f0}
+body.dark .cuaca-card .c-judul{color:#e2e8f0}
+body.dark .cuaca-card .c-suhu{color:white}
+body.dark .cuaca-card .c-suhu span{color:#94a3b8}
+body.dark .cuaca-card .c-detail{color:#cbd5e1}
 </style>
 </head>
 <body>
@@ -116,6 +128,13 @@ body.dark .kal-tgl.libur-nasional{background:#ef4444 !important}
     <div id="boxIsya">Isya<br><b id="tIsya">--:--</b></div>
   </div>
   <div style="text-align:center;margin-top:4px;opacity:.75;font-size:10px"><span id="sholatDate">Poncokusumo, Kab. Malang • Kemenag RI</span> • <span id="sholatStatus">🟢 Online</span> • <span style="cursor:pointer;text-decoration:underline" onclick="updateLokasiGPS()">📍 Update Lokasi</span></div>
+</div>
+<!-- CUACA PONCOKUSUMO - KOTAK DEWE, LEGA, FONT CILIK -->
+<div class="cuaca-card" id="cuacaCard">
+  <div class="c-judul">🌦️ CUACA PONCOKUSUMO</div>
+  <div class="c-suhu"><span id="cuacaSuhu">--°C</span> <span id="cuacaKondisi">- Memuat...</span></div>
+  <div class="c-detail" id="cuacaDetail">💧 Udan: --% • 💨 Angin: -- km/jam • 💦 Lembab: --%</div>
+  <div class="c-warn" id="cuacaWarn" style="display:none"></div>
 </div>
 <div id="sec-home" class="section show">
 <div class="dashboard-box" id="dashboard-hari-ini"><b>📅 Jadwal Dino Iki</b><br><span style="font-size:13px">Loading...</span></div>
@@ -255,8 +274,7 @@ function isLibur(a){ return (a.kat && a.kat.includes('Libur')) || (a.judul && a.
 function cekLibur(tglStr){ let agenda=JSON.parse(localStorage.getItem('sky_agenda')||'[]'); return agenda.filter(a=>{ if(!isLibur(a)) return false; let dari=a.tgl; let sampai=a.tgl_sampai||a.tgl; return tglStr>=dari && tglStr<=sampai; }); }
 function cekKategoriLibur(){ let kat=document.getElementById('ag-kat').value; document.getElementById('box-sampai').style.display=kat.includes('Libur')?'block':'none'; if(!kat.includes('Libur')) document.getElementById('ag-tgl-sampai').value=''; }
 let lokasiSholat = JSON.parse(localStorage.getItem('sky_lokasi')||'null') || {lat:-8.0312, lon:112.7800, nama:'Pajaran, Poncokusumo, Kab. Malang'};
-function updateLokasiGPS(){ if(!navigator.geolocation) return; document.getElementById('sholatLokasi').textContent = '📍 Nyari lokasi...'; navigator.geolocation.getCurrentPosition(async (pos)=>{ let lat = pos.coords.latitude; let lon = pos.coords.longitude; let nama = 'Lokasi Saiki'; try{ let r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=id`); let j = await r.json(); let kota = j.city || j.locality || ''; let kec = j.principalSubdivision || ''; nama = (kota ? kota + ', ' : '') + kec; if(!nama) nama = 'Lokasi Saiki'; }catch(e){ nama = 'Lokasi Saiki'; } let jarak = Math.sqrt(Math.pow((lat-lokasiSholat.lat)*111,2)+Math.pow((lon-lokasiSholat.lon)*111,2)); if(jarak > 1 || !localStorage.getItem('sky_lokasi')){ lokasiSholat = {lat:lat, lon:lon, nama:nama}; localStorage.setItem('sky_lokasi', JSON.stringify(lokasiSholat)); localStorage.removeItem('sky_sholat'); } loadSholat(); }, ()=>{ document.getElementById('sholatLokasi').textContent = '🕌 ' + lokasiSholat.nama.split(',')[0]; }, {enableHighAccuracy:true, timeout:8000, maximumAge:600000}); }
-// UPGRADE 1 - JARAK ANTAR SHOLAT + COUNTDOWN
+function updateLokasiGPS(){ if(!navigator.geolocation) return; document.getElementById('sholatLokasi').textContent = '📍 Nyari lokasi...'; navigator.geolocation.getCurrentPosition(async (pos)=>{ let lat = pos.coords.latitude; let lon = pos.coords.longitude; let nama = 'Lokasi Saiki'; try{ let r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=id`); let j = await r.json(); let kota = j.city || j.locality || ''; let kec = j.principalSubdivision || ''; nama = (kota ? kota + ', ' : '') + kec; if(!nama) nama = 'Lokasi Saiki'; }catch(e){ nama = 'Lokasi Saiki'; } let jarak = Math.sqrt(Math.pow((lat-lokasiSholat.lat)*111,2)+Math.pow((lon-lokasiSholat.lon)*111,2)); if(jarak > 1 || !localStorage.getItem('sky_lokasi')){ lokasiSholat = {lat:lat, lon:lon, nama:nama}; localStorage.setItem('sky_lokasi', JSON.stringify(lokasiSholat)); localStorage.removeItem('sky_sholat'); } loadSholat(); loadCuaca(); }, ()=>{ document.getElementById('sholatLokasi').textContent = '🕌 ' + lokasiSholat.nama.split(',')[0]; }, {enableHighAccuracy:true, timeout:8000, maximumAge:600000}); }
 function formatJarak(menitTotal){ let j=Math.floor(menitTotal/60); let m=menitTotal%60; if(j===0) return m+' mnt'; if(m===0) return j+' jam'; return j+' jam '+m+' mnt'; }
 async function loadSholat(){ const clean = s => s.slice(0,5); function tampilkan(t, hijri, greg, sumber){ document.getElementById('tSubuh').textContent = clean(t.Fajr); document.getElementById('tTerbit').textContent = clean(t.Sunrise); document.getElementById('tDzuhur').textContent = clean(t.Dhuhr); document.getElementById('tAshar').textContent = clean(t.Asr); document.getElementById('tMaghrib').textContent = clean(t.Maghrib); document.getElementById('tIsya').textContent = clean(t.Isha); document.getElementById('sholatLokasi').textContent = '🕌 ' + lokasiSholat.nama.split(',')[0]; document.getElementById('sholatDate').textContent = lokasiSholat.nama + ' • ' + hijri; document.getElementById('sholatStatus').textContent = sumber; const now = new Date(); const list = [['Subuh',t.Fajr],['Dzuhur',t.Dhuhr],['Ashar',t.Asr],['Maghrib',t.Maghrib],['Isya',t.Isha]]; let ketemu = false; for(let [nama,jam] of list){ let [h,m] = clean(jam).split(':'); let d = new Date(); d.setHours(h,m,0,0); if(d > now){ let selisih = Math.floor((d-now)/60000); document.getElementById('sholatNext').textContent = 'Berikutnya: ' + nama + ' ' + clean(jam) + ' • Kurang ' + formatJarak(selisih); ketemu = true; break; } } if(!ketemu){ let besok=new Date(); besok.setDate(besok.getDate()+1); let [fh,fm]=clean(t.Fajr).split(':'); besok.setHours(parseInt(fh),parseInt(fm),0,0); let selisih=Math.floor((besok-now)/60000); document.getElementById('sholatNext').textContent = 'Berikutnya: Subuh sesuk ' + clean(t.Fajr) + ' • Kurang ' + formatJarak(selisih); } document.querySelectorAll('.row2 div').forEach(d=>d.classList.remove('aktif-sholat')); function jamKeMenit(s){ let [hh,mm]=s.slice(0,5).split(':'); return parseInt(hh)*60+parseInt(mm); } let menitNow = now.getHours()*60+now.getMinutes(); let listAktif = [['boxSubuh',t.Fajr],['boxDzuhur',t.Dhuhr],['boxAshar',t.Asr],['boxMaghrib',t.Maghrib],['boxIsya',t.Isha]]; let aktif = 'boxIsya'; for(let i=0;i<listAktif.length;i++){ let jamIni = jamKeMenit(listAktif[i][1]); let jamBerikut = listAktif[i+1] ? jamKeMenit(listAktif[i+1][1]) : 24*60; if(menitNow >= jamIni && menitNow < jamBerikut){ aktif = listAktif[i][0]; break; } if(menitNow < jamKeMenit(listAktif[0][1])) aktif = 'boxIsya'; } let elAktif = document.getElementById(aktif); if(elAktif) elAktif.classList.add('aktif-sholat'); } let simpanan = JSON.parse(localStorage.getItem('sky_sholat')||'null'); let tglHariIni = new Date().toISOString().slice(0,10); if(simpanan && simpanan.tgl === tglHariIni && simpanan.lokasi === lokasiSholat.nama){ tampilkan(simpanan.timings, simpanan.hijri, simpanan.greg, '📴 Offline'); } if(navigator.onLine){ try{ const res = await fetch(`https://api.aladhan.com/v1/timings?latitude=${lokasiSholat.lat}&longitude=${lokasiSholat.lon}&method=20`); const data = await res.json(); let hijri = data.data.date.hijri.day + ' ' + data.data.date.hijri.month.en + ' ' + data.data.date.hijri.year + ' H'; let greg = data.data.date.gregorian.date; localStorage.setItem('sky_sholat', JSON.stringify({tgl: tglHariIni, lokasi: lokasiSholat.nama, timings: data.data.timings, hijri: hijri, greg: greg})); tampilkan(data.data.timings, hijri, greg, '🟢 Online'); }catch(e){ if(!simpanan) document.getElementById('sholatNext').textContent = 'Gagal - Pencet 📍'; } } }
 updateLokasiGPS(); loadSholat(); setInterval(loadSholat, 60000); setInterval(updateLokasiGPS, 10*60*1000);
@@ -290,7 +308,6 @@ function simpanAgenda(){ let j=document.getElementById('ag-judul').value; let t=
 function editAgenda(i){ let d=JSON.parse(localStorage.getItem('sky_agenda')||'[]'); let a=d[i]; document.getElementById('ag-judul').value=a.judul; document.getElementById('ag-tgl').value=a.tgl; document.getElementById('ag-jam').value=a.jam||''; document.getElementById('ag-kat').value=a.kat; document.getElementById('ag-ket').value=a.ket||''; document.getElementById('ag-tgl-sampai').value=a.tgl_sampai||''; cekKategoriLibur(); editIndexAgenda=i; document.getElementById('btn-simpan-agenda').innerText="💾 SIMPAN EDIT AGENDA"; document.getElementById('btn-simpan-agenda').style.background="#f59e0b"; document.getElementById('btn-batal-edit-agenda').style.display='block'; pindah('agenda'); window.scrollTo(0,0); }
 function batalEditAgenda(){ editIndexAgenda=-1; document.getElementById('ag-judul').value=''; document.getElementById('ag-ket').value=''; document.getElementById('ag-jam').value=''; document.getElementById('ag-tgl-sampai').value=''; document.getElementById('box-sampai').style.display='none'; document.getElementById('btn-simpan-agenda').innerText="➕ SIMPAN AGENDA"; document.getElementById('btn-simpan-agenda').style.background="#f97316"; document.getElementById('btn-batal-edit-agenda').style.display='none'; }
 function warnaJenis(){ let j=document.getElementById('k-jenis').value; if(j.includes('SPX')) return '#ea580c'; if(j.includes('Sekolah')) return '#2563eb'; if(j.includes('Diniyah')) return '#0f766e'; return '#64748b'; }
-// UPGRADE 2 - KETERANGAN JADI DROPDOWN, MANUAL MUNCUL KOLOM DEWE
 function isiOtomatis(){ let j=document.getElementById('k-jenis').value; let jamSel=document.getElementById('k-jam'); let warna=warnaJenis(); let jamList=[]; let ketList=[]; if(j.includes('SPX')){ jamList=['03:00']; ketList=['📦 SPX GUDANG - Sortir / Loading Paket','📦 SPX GUDANG - Sortir Paket','📦 SPX GUDANG - Loading Paket','📦 SPX - Kurir / Antar Paket']; } else if(j.includes('Sekolah')){ jamList=['07:00','08:35','12:00','12:30']; ketList=['🏫 Mengajar Kelas 7A','🏫 Mengajar Kelas 7B','🏫 Mengajar Kelas 8','🏫 Mengajar Kelas 9']; } else if(j.includes('Diniyah')){ jamList=['17:35','18:00']; ketList=['🕌 Diniyah Kelas 2','🕌 Diniyah Kelas 3']; } else { jamList=['08:00']; ketList=[]; } jamSel.innerHTML=''; jamList.forEach(jam=>{ let o=document.createElement('option'); o.value=jam; o.text='⏰ '+jam; jamSel.appendChild(o); }); let oM=document.createElement('option'); oM.value='MANUAL'; oM.text='✏️ Manual...'; jamSel.appendChild(oM); jamSel.style.background=warna; document.getElementById('k-jam-manual').style.display='none'; let ketSel=document.getElementById('k-ket'); ketSel.innerHTML=''; ketList.forEach(ket=>{ let o=document.createElement('option'); o.value=ket; o.text=ket; ketSel.appendChild(o); }); let oK=document.createElement('option'); oK.value='MANUAL'; oK.text='✏️ Isi Manual (Tulis Dewe)...'; ketSel.appendChild(oK); ketSel.style.background=warna; document.getElementById('k-ket-manual').style.display='none'; document.getElementById('k-ket-manual').value=''; }
 function cekJamManual(){ let jamSel=document.getElementById('k-jam'); let manual=document.getElementById('k-jam-manual'); if(jamSel.value==='MANUAL'){ manual.style.display='block'; manual.focus(); jamSel.style.background='#0f172a'; } else { manual.style.display='none'; jamSel.style.background=warnaJenis(); } }
 function getJamAkhir(){ let jamSel=document.getElementById('k-jam').value; if(jamSel==='MANUAL'){ return document.getElementById('k-jam-manual').value||"08:00"; } return jamSel; }
@@ -308,6 +325,49 @@ function coretAgenda(i){ let d=JSON.parse(localStorage.getItem('sky_agenda')||'[
 function hapusAgenda(i){ if(!confirm("Hapus agenda iki?")) return; let d=JSON.parse(localStorage.getItem('sky_agenda')||'[]'); d.splice(i,1); localStorage.setItem('sky_agenda',JSON.stringify(d)); loadAgenda(); renderKalenderKerja(); updateDashboard(); }
 function cari(){ let q=document.getElementById('cariInput').value.toLowerCase(); let data=JSON.parse(localStorage.getItem('sky_final')||'[]'); let h=""; data.forEach((n,i)=>{ if(n.judul.toLowerCase().includes(q)||n.isi.toLowerCase().includes(q)){ h+=`<div class="note-card" onclick="bukaCatatan(${i})" style="cursor:pointer"><b>${n.judul}</b><br>${n.isi.slice(0,100)}...<br><small style="color:#8b5cf6;font-weight:bold">👆 Pencet kanggo moco lengkap!</small></div>`; } }); document.getElementById('hasilCari').innerHTML=h||"<p>Gak ketemu</p>"; }
 function hapusSemua(){if(confirm("Hapus kabeh data? PASTIKNO WES BACKUP DISIK!")){localStorage.clear();load();loadAgenda();tampilkanKerja();renderKalenderKerja();updateInfoBackup();updateDashboard();}}
+// === CUACA REAL - OPEN-METEO - UPDATE 30 MENIT ===
+async function loadCuaca(){
+  let lat = lokasiSholat.lat || -8.0312;
+  let lon = lokasiSholat.lon || 112.7800;
+  let cache = JSON.parse(localStorage.getItem('sky_cuaca')||'null');
+  let now = Date.now();
+  if(cache && (now - cache.waktu < 30*60*1000) && cache.lat === lat){
+    tampilCuaca(cache.data);
+    return;
+  }
+  try{
+    let url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code,wind_speed_10m&hourly=precipitation_probability&timezone=auto`;
+    let r = await fetch(url);
+    let j = await r.json();
+    let data = { suhu: Math.round(j.current.temperature_2m), kode: j.current.weather_code, udan: j.current.precipitation_probability ?? 0, angin: Math.round(j.current.wind_speed_10m), lembab: j.current.relative_humidity_2m, hourly: j.hourly };
+    localStorage.setItem('sky_cuaca', JSON.stringify({waktu: now, lat: lat, data: data}));
+    tampilCuaca(data);
+  }catch(e){
+    document.getElementById('cuacaKondisi').textContent = '- Offline';
+  }
+}
+function tampilCuaca(d){
+  let mapCuaca = {0:'Cerah',1:'Cerah Berawan',2:'Mendung',3:'Mendung',45:'Berkabut',48:'Berkabut',51:'Gerimis',53:'Gerimis',55:'Gerimis',61:'Udan Ringan',63:'Udan',65:'Udan Deres',71:'Salju',80:'Udan Ringan',81:'Udan',82:'Udan Deres',95:'Udan + Petir'};
+  let kondisi = mapCuaca[d.kode] || 'Mendung';
+  document.getElementById('cuacaSuhu').textContent = d.suhu + '°C';
+  document.getElementById('cuacaKondisi').textContent = '- ' + kondisi;
+  document.getElementById('cuacaDetail').textContent = `💧 Udan: ${d.udan}% • 💨 Angin: ${d.angin} km/jam • 💦 Lembab: ${d.lembab}%`;
+  let warn = document.getElementById('cuacaWarn');
+  if(d.hourly && d.hourly.time){
+    let idx17 = d.hourly.time.findIndex(t => t.endsWith('17:00'));
+    let idx18 = d.hourly.time.findIndex(t => t.endsWith('18:00'));
+    let p17 = idx17 >= 0 ? d.hourly.precipitation_probability[idx17] : 0;
+    let p18 = idx18 >= 0 ? d.hourly.precipitation_probability[idx18] : 0;
+    if(p17 >= 40 || p18 >= 40){
+      warn.style.display = 'block';
+      warn.textContent = `⚠️ Jam 17:00 - 18:00 diprediksi udan! Ati-ati budal Diniyah!`;
+    } else {
+      warn.style.display = 'none';
+    }
+  }
+}
+loadCuaca();
+setInterval(loadCuaca, 30*60*1000);
 load();loadAgenda();tampilkanKerja();renderKalenderKerja();updateInfoBackup();updateDashboard();isiOtomatis();tampilkanNeptuHariIni();
 </script>
 </body>
