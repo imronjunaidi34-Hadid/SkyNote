@@ -101,13 +101,12 @@ body.dark .kal-tgl.libur-nasional{background:#ef4444 !important}
 .cuaca-card .c-suhu{font-size:15px;font-weight:bold;color:#0f172a;margin:3px 0 2px}
 .cuaca-card .c-suhu span{font-weight:normal;font-size:12px;color:#475569}
 .cuaca-card .c-detail{font-size:11px;color:#475569;line-height:1.5}
-.cuaca-card .c-warn{background:#fef9c3;color:#854d0e;font-size:11px;padding:5px 7px;border-radius:7px;margin-top:5px;line-height:1.4}
+.cuaca-card .c-warn{background:#fee2e2;color:#991b1b;font-size:11px;padding:7px;border-radius:7px;margin-top:6px;line-height:1.4;border-left:4px solid #ef4444;font-weight:bold}
 body.dark .cuaca-card{background:#1e293b;color:#e2e8f0}
 body.dark .cuaca-card .c-judul{color:#e2e8f0}
 body.dark .cuaca-card .c-suhu{color:white}
 body.dark .cuaca-card .c-suhu span{color:#94a3b8}
 body.dark .cuaca-card .c-detail{color:#cbd5e1}
-/* GRAFIK UDAN BARU */
 .grafik-udan{margin-top:8px;background:#f0f9ff;border-radius:10px;padding:8px}
 .grafik-udan .g-judul{font-size:11px;font-weight:bold;color:#0369a1;margin-bottom:6px}
 .grafik-bars{display:flex;align-items:flex-end;gap:4px;height:70px}
@@ -120,6 +119,8 @@ body.dark .grafik-udan{background:#0c4a6e}
 body.dark .grafik-udan .g-judul{color:#bae6fd}
 body.dark .g-bar .g-jam{color:#cbd5e1}
 body.dark .g-bar .g-persen{color:#bae6fd}
+.cuaca-grid{display:flex;gap:6px;margin-top:6px;text-align:center}
+.cuaca-box{flex:1;padding:8px 4px;border-radius:10px;font-size:11px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -141,18 +142,27 @@ body.dark .g-bar .g-persen{color:#bae6fd}
   </div>
   <div style="text-align:center;margin-top:4px;opacity:.75;font-size:10px"><span id="sholatDate">Poncokusumo, Kab. Malang • Kemenag RI</span> • <span id="sholatStatus">🟢 Online</span> • <span style="cursor:pointer;text-decoration:underline" onclick="updateLokasiGPS()">📍 Update Lokasi</span></div>
 </div>
+
+<!-- CUACA UPGRADE - LENGKAP + TOMBOL GRAFIK -->
 <div class="cuaca-card" id="cuacaCard">
   <div class="c-judul">🌦️ CUACA PONCOKUSUMO</div>
-  <div class="c-suhu"><span id="cuacaSuhu">--°C</span> <span id="cuacaKondisi">- Memuat...</span></div>
-  <div class="c-detail" id="cuacaDetail">💧 Udan: --% • 💨 Angin: -- km/jam • 💦 Lembab: --%</div>
-  <div style="font-size:10px;color:#94a3b8;margin-top:3px">Terakhir update: <span id="jam-update">--:--</span> WIB • Auto refresh 15 menit</div>
+  <div class="cuaca-grid">
+    <div class="cuaca-box" style="background:#f0f9ff"><b style="font-size:18px" id="cuacaSuhu">--°C</b><br><span id="cuacaKondisi">Memuat...</span><br><span id="cuacaFeels" style="color:#7c3aed;font-weight:bold">Rasane: --°C</span></div>
+    <div class="cuaca-box" style="background:#f0fdf4"><b style="font-size:15px" id="cuacaLembab">--%</b><br>💦 Lembab<br><b style="font-size:15px" id="cuacaAngin">--</b><br>💨 km/jam Angin</div>
+    <div class="cuaca-box" style="background:#fef2f2"><b style="font-size:18px" id="cuacaUdan">--%</b><br>🌧️ Udan<br><span style="font-size:10px">Jam 17:00<br>Cek Peringatan!</span></div>
+  </div>
+  <div style="font-size:10px;color:#94a3b8;margin-top:5px">Terakhir update: <span id="jam-update">--:--</span> WIB • Auto refresh 15 menit • <span id="cuacaDetail">💧 Udan: --% • 💨 Angin: -- km/jam • 💦 Lembab: --%</span></div>
   <div class="c-warn" id="cuacaWarn" style="display:none"></div>
-  <div class="grafik-udan">
-    <div class="g-judul">📊 Prediksi Udan 12 Jam Kedepan - Poncokusumo</div>
-    <div class="grafik-bars" id="grafikUdan">Memuat grafik...</div>
-    <div style="font-size:10px;color:#64748b;margin-top:4px">🟦 Biru = Aman &nbsp; 🟧 Oren = Siap-siap &nbsp; 🟥 Abang = Udan Deres! Gowo Jas Hujan!</div>
+  <button id="btnGrafik" onclick="toggleGrafik()" style="background:#2563eb;width:100%;margin-top:8px">📊 LIHAT GRAFIK UDAN 12 JAM ▶️</button>
+  <div id="wrapGrafik" style="display:none">
+    <div class="grafik-udan">
+      <div class="g-judul">📊 Prediksi Udan 12 Jam Kedepan - Poncokusumo</div>
+      <div class="grafik-bars" id="grafikUdan">Memuat grafik...</div>
+      <div style="font-size:10px;color:#64748b;margin-top:4px">🟦 Biru = Aman &nbsp; 🟧 Oren = Siap-siap &nbsp; 🟥 Abang = Udan Deres! Gowo Jas Hujan!</div>
+    </div>
   </div>
 </div>
+
 <div id="sec-home" class="section show">
 <div class="dashboard-box" id="dashboard-hari-ini"><b>📅 Jadwal Dino Iki</b><br><span style="font-size:13px">Loading...</span></div>
 <div style="padding:0 16px"><input id="judul" placeholder="Judul catatan..."><textarea id="isi" rows="2" placeholder="Tulis catatan..." style="min-height:56px"></textarea></div>
@@ -257,6 +267,8 @@ document.getElementById('f-bulan').value=new Date().toISOString().slice(0,7);
 function terapkanGelap(){ let gelap=localStorage.getItem('sky_gelap')==='1'; document.body.classList.toggle('dark',gelap); document.getElementById('btn-gelap').innerText=gelap?'☀️':'🌙'; let lbl=document.getElementById('label-gelap'); if(lbl) lbl.innerText=gelap?'Urip':'Mati'; }
 function toggleGelap(){ let gelap=localStorage.getItem('sky_gelap')==='1'; localStorage.setItem('sky_gelap',gelap?'0':'1'); terapkanGelap(); }
 terapkanGelap();
+// TOMBOL GRAFIK - UPGRADE BARU
+function toggleGrafik(){ let w=document.getElementById('wrapGrafik'); let b=document.getElementById('btnGrafik'); if(w.style.display==='none'){ w.style.display='block'; b.innerText='📊 SEMBUNYIKAN GRAFIK UDAN 🔼'; } else { w.style.display='none'; b.innerText='📊 LIHAT GRAFIK UDAN 12 JAM ▶️'; } }
 const LIBUR_PINDAH = {
   "2026-01-16":"Isra Mikraj Nabi Muhammad SAW","2026-02-16":"Cuti Bersama Imlek","2026-02-17":"Tahun Baru Imlek 2577","2026-03-18":"Cuti Bersama Nyepi","2026-03-19":"Hari Suci Nyepi","2026-03-20":"Cuti Bersama Idul Fitri","2026-03-21":"Idul Fitri 1447 H - 1","2026-03-22":"Idul Fitri 1447 H - 2","2026-03-23":"Cuti Bersama Idul Fitri","2026-03-24":"Cuti Bersama Idul Fitri","2026-04-03":"Wafat Yesus Kristus","2026-04-05":"Paskah","2026-05-01":"Hari Buruh Internasional","2026-05-14":"Kenaikan Yesus Kristus","2026-05-15":"Cuti Bersama Kenaikan Yesus","2026-05-27":"Idul Adha 1447 H","2026-05-28":"Cuti Bersama Idul Adha","2026-05-31":"Hari Raya Waisak","2026-06-16":"1 Muharram - Tahun Baru Islam","2026-08-25":"Maulid Nabi Muhammad SAW","2026-12-24":"Cuti Bersama Natal",
   "2027-01-05":"Isra Mikraj Nabi Muhammad SAW","2027-02-05":"Cuti Bersama Imlek","2027-02-06":"Tahun Baru Imlek 2578","2027-03-08":"Hari Suci Nyepi","2027-03-09":"Cuti Bersama Idul Fitri","2027-03-10":"Idul Fitri 1448 H - 1","2027-03-11":"Idul Fitri 1448 H - 2","2027-03-12":"Cuti Bersama Idul Fitri","2027-03-15":"Cuti Bersama Idul Fitri","2027-03-25":"Cuti Bersama Wafat Yesus","2027-03-26":"Wafat Yesus Kristus","2027-03-28":"Paskah","2027-05-01":"Hari Buruh Internasional","2027-05-06":"Kenaikan Yesus Kristus","2027-05-17":"Idul Adha 1448 H","2027-05-18":"Cuti Bersama Idul Adha","2027-05-19":"Cuti Bersama Waisak","2027-05-20":"Hari Raya Waisak","2027-06-06":"1 Muharram - Tahun Baru Islam","2027-08-15":"Maulid Nabi Muhammad SAW","2027-12-24":"Cuti Bersama Natal","2027-12-26":"Isra Mikraj Nabi Muhammad SAW"
@@ -345,10 +357,10 @@ async function loadCuaca(){
     return;
   }
   try{
-    let url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code,wind_speed_10m&hourly=precipitation_probability&timezone=auto`;
+    let url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code,wind_speed_10m,apparent_temperature&hourly=precipitation_probability&timezone=auto`;
     let r = await fetch(url);
     let j = await r.json();
-    let data = { suhu: Math.round(j.current.temperature_2m), kode: j.current.weather_code, udan: j.current.precipitation_probability ?? 0, angin: Math.round(j.current.wind_speed_10m), lembab: j.current.relative_humidity_2m, hourly: j.hourly };
+    let data = { suhu: Math.round(j.current.temperature_2m), feels: Math.round(j.current.apparent_temperature), kode: j.current.weather_code, udan: j.current.precipitation_probability ?? 0, angin: Math.round(j.current.wind_speed_10m), lembab: j.current.relative_humidity_2m, hourly: j.hourly };
     localStorage.setItem('sky_cuaca', JSON.stringify({waktu: now, lat: lat, data: data}));
     tampilCuaca(data);
   }catch(e){
@@ -360,7 +372,11 @@ function tampilCuaca(d){
   let kondisi = mapCuaca[d.kode] || 'Mendung';
   document.getElementById('cuacaSuhu').textContent = d.suhu + '°C';
   document.getElementById('cuacaKondisi').textContent = '- ' + kondisi;
-  document.getElementById('cuacaDetail').textContent = `💧 Udan: ${d.udan}% • 💨 Angin: ${d.angin} km/jam • 💦 Lembab: ${d.lembab}%`;
+  let feelsEl=document.getElementById('cuacaFeels'); if(feelsEl) feelsEl.textContent = 'Rasane: '+d.feels+'°C'+(d.feels>d.suhu?' (Sumuk)':d.feels<d.suhu?' (Adem)':'');
+  let lembabEl=document.getElementById('cuacaLembab'); if(lembabEl) lembabEl.textContent = d.lembab+'%';
+  let anginEl=document.getElementById('cuacaAngin'); if(anginEl) anginEl.textContent = d.angin;
+  let udanEl=document.getElementById('cuacaUdan'); if(udanEl) udanEl.textContent = d.udan+'%';
+  document.getElementById('cuacaDetail').textContent = `💧 Udan: ${d.udan}% • 💨 Angin: ${d.angin} km/jam • 💦 Lembab: ${d.lembab}% • 🌡️ Rasane: ${d.feels}°C`;
   let saiki = new Date();
   let jam = String(saiki.getHours()).padStart(2,'0');
   let menit = String(saiki.getMinutes()).padStart(2,'0');
@@ -384,14 +400,15 @@ function tampilCuaca(d){
     if(ketemuUdan){
       warn.style.display = 'block';
       if(ketemuUdan.jam === 17 || ketemuUdan.jam === 18){
-        warn.textContent = `⚠️ Jam ${ketemuUdan.jam}:00 diprediksi udan (${ketemuUdan.prob}%)! Ati-ati budal Diniyah!`;
+        warn.textContent = `⚠️ Jam ${ketemuUdan.jam}:00 diprediksi udan (${ketemuUdan.prob}%)! Ati-ati budal Diniyah! Gowo jas hujan!`;
+      } else if(ketemuUdan.jam === 3 || ketemuUdan.jam === 4 || ketemuUdan.jam === 5){
+        warn.textContent = `⚠️ Jam ${ketemuUdan.jam}:00 diprediksi udan (${ketemuUdan.prob}%)! Ati-ati budal SPX! Gowo jas hujan!`;
       } else {
         warn.textContent = `⚠️ Jam ${ketemuUdan.jam}:00 diprediksi udan (${ketemuUdan.prob}%)!`;
       }
     } else {
       warn.style.display = 'none';
     }
-    // GRAFIK UDAN BARU
     let grafikEl = document.getElementById('grafikUdan');
     if(grafikEl){
       let htmlGrafik = '';
