@@ -96,7 +96,6 @@ body.dark .kal-tgl.libur-nasional{background:#ef4444 !important}
 .neptu-mini b{font-size:13px}
 .neptu-mini .isi{font-size:12px;line-height:1.6;color:#475569;margin-top:4px}
 .neptu-mini .isi b{color:#0f172a;font-size:12px}
-/* CUACA - VERSI LEGA 100% REAL - FONT CILIK - UPDATE 30 MENIT */
 .cuaca-card{background:white;border-radius:12px;padding:9px 11px;margin:8px 16px 8px;box-shadow:0 1px 5px rgba(0,0,0,.05);border-left:3px solid #38bdf8;text-align:left}
 .cuaca-card .c-judul{font-size:11px;font-weight:bold;color:#0f172a;letter-spacing:.3px}
 .cuaca-card .c-suhu{font-size:15px;font-weight:bold;color:#0f172a;margin:3px 0 2px}
@@ -129,11 +128,12 @@ body.dark .cuaca-card .c-detail{color:#cbd5e1}
   </div>
   <div style="text-align:center;margin-top:4px;opacity:.75;font-size:10px"><span id="sholatDate">Poncokusumo, Kab. Malang • Kemenag RI</span> • <span id="sholatStatus">🟢 Online</span> • <span style="cursor:pointer;text-decoration:underline" onclick="updateLokasiGPS()">📍 Update Lokasi</span></div>
 </div>
-<!-- CUACA PONCOKUSUMO - KOTAK DEWE, LEGA, FONT CILIK -->
+<!-- CUACA PONCOKUSUMO - VERSI BARU - OTOMATIS UPDATE -->
 <div class="cuaca-card" id="cuacaCard">
   <div class="c-judul">🌦️ CUACA PONCOKUSUMO</div>
   <div class="c-suhu"><span id="cuacaSuhu">--°C</span> <span id="cuacaKondisi">- Memuat...</span></div>
   <div class="c-detail" id="cuacaDetail">💧 Udan: --% • 💨 Angin: -- km/jam • 💦 Lembab: --%</div>
+  <div style="font-size:10px;color:#94a3b8;margin-top:3px">Terakhir update: <span id="jam-update">--:--</span> WIB • Auto refresh 15 menit</div>
   <div class="c-warn" id="cuacaWarn" style="display:none"></div>
 </div>
 <div id="sec-home" class="section show">
@@ -325,13 +325,13 @@ function coretAgenda(i){ let d=JSON.parse(localStorage.getItem('sky_agenda')||'[
 function hapusAgenda(i){ if(!confirm("Hapus agenda iki?")) return; let d=JSON.parse(localStorage.getItem('sky_agenda')||'[]'); d.splice(i,1); localStorage.setItem('sky_agenda',JSON.stringify(d)); loadAgenda(); renderKalenderKerja(); updateDashboard(); }
 function cari(){ let q=document.getElementById('cariInput').value.toLowerCase(); let data=JSON.parse(localStorage.getItem('sky_final')||'[]'); let h=""; data.forEach((n,i)=>{ if(n.judul.toLowerCase().includes(q)||n.isi.toLowerCase().includes(q)){ h+=`<div class="note-card" onclick="bukaCatatan(${i})" style="cursor:pointer"><b>${n.judul}</b><br>${n.isi.slice(0,100)}...<br><small style="color:#8b5cf6;font-weight:bold">👆 Pencet kanggo moco lengkap!</small></div>`; } }); document.getElementById('hasilCari').innerHTML=h||"<p>Gak ketemu</p>"; }
 function hapusSemua(){if(confirm("Hapus kabeh data? PASTIKNO WES BACKUP DISIK!")){localStorage.clear();load();loadAgenda();tampilkanKerja();renderKalenderKerja();updateInfoBackup();updateDashboard();}}
-// === CUACA REAL - OPEN-METEO - UPDATE 30 MENIT ===
+// === CUACA REAL - OPEN-METEO - VERSI BARU PINTER - UPDATE 15 MENIT ===
 async function loadCuaca(){
   let lat = lokasiSholat.lat || -8.0312;
   let lon = lokasiSholat.lon || 112.7800;
   let cache = JSON.parse(localStorage.getItem('sky_cuaca')||'null');
   let now = Date.now();
-  if(cache && (now - cache.waktu < 30*60*1000) && cache.lat === lat){
+  if(cache && (now - cache.waktu < 15*60*1000) && cache.lat === lat){
     tampilCuaca(cache.data);
     return;
   }
@@ -352,22 +352,42 @@ function tampilCuaca(d){
   document.getElementById('cuacaSuhu').textContent = d.suhu + '°C';
   document.getElementById('cuacaKondisi').textContent = '- ' + kondisi;
   document.getElementById('cuacaDetail').textContent = `💧 Udan: ${d.udan}% • 💨 Angin: ${d.angin} km/jam • 💦 Lembab: ${d.lembab}%`;
+  // JAM UPDATE OTOMATIS
+  let saiki = new Date();
+  let jam = String(saiki.getHours()).padStart(2,'0');
+  let menit = String(saiki.getMinutes()).padStart(2,'0');
+  let elJam = document.getElementById('jam-update');
+  if(elJam) elJam.textContent = jam + ':' + menit;
+  // PERINGATAN PINTER - MUNG JAM SING DURUNG LIWAT
   let warn = document.getElementById('cuacaWarn');
   if(d.hourly && d.hourly.time){
-    let idx17 = d.hourly.time.findIndex(t => t.endsWith('17:00'));
-    let idx18 = d.hourly.time.findIndex(t => t.endsWith('18:00'));
-    let p17 = idx17 >= 0 ? d.hourly.precipitation_probability[idx17] : 0;
-    let p18 = idx18 >= 0 ? d.hourly.precipitation_probability[idx18] : 0;
-    if(p17 >= 40 || p18 >= 40){
+    let jamSaiki = saiki.getHours();
+    let ketemuUdan = null;
+    for(let i=0; i<d.hourly.time.length; i++){
+      let t = d.hourly.time[i];
+      let tanggalData = new Date(t);
+      if(tanggalData.getDate() === saiki.getDate() && tanggalData.getHours() > jamSaiki){
+        let prob = d.hourly.precipitation_probability[i];
+        if(prob >= 40){
+          ketemuUdan = { jam: tanggalData.getHours(), prob: prob };
+          break;
+        }
+      }
+    }
+    if(ketemuUdan){
       warn.style.display = 'block';
-      warn.textContent = `⚠️ Jam 17:00 - 18:00 diprediksi udan! Ati-ati budal Diniyah!`;
+      if(ketemuUdan.jam === 17 || ketemuUdan.jam === 18){
+        warn.textContent = `⚠️ Jam ${ketemuUdan.jam}:00 diprediksi udan (${ketemuUdan.prob}%)! Ati-ati budal Diniyah!`;
+      } else {
+        warn.textContent = `⚠️ Jam ${ketemuUdan.jam}:00 diprediksi udan (${ketemuUdan.prob}%)!`;
+      }
     } else {
       warn.style.display = 'none';
     }
   }
 }
 loadCuaca();
-setInterval(loadCuaca, 30*60*1000);
+setInterval(loadCuaca, 15*60*1000);
 load();loadAgenda();tampilkanKerja();renderKalenderKerja();updateInfoBackup();updateDashboard();isiOtomatis();tampilkanNeptuHariIni();
 </script>
 </body>
