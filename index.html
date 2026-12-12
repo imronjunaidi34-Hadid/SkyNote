@@ -11,7 +11,7 @@
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#f1f5f9;margin:0;padding-bottom:95px}
-.header{background:#7c3aed;color:white;padding:16px 18px 32px;border-radius:0 0 24px 24px}
+.header{background:#7c3aed;color:white;padding:12px 18px 22px;border-radius:0 0 24px 24px}
 #status{font-size:11px;padding:4px 9px;border-radius:20px;display:inline-block;margin-top:6px}
 .online{background:#22c55e}.offline{background:#ef4444}
 .summary{background:white;border-radius:14px;padding:12px;margin:-25px 16px 10px;box-shadow:0 3px 10px rgba(0,0,0,.08);display:flex;justify-content:space-between}
@@ -84,7 +84,7 @@ body.dark .kal-tgl{background:#334155;color:white}
 body.dark .kal-tgl.hari-ini{background:#f97316}
 body.dark .kal-tgl.minggu{background:#7f1d1d;color:white}
 body.dark .kal-tgl.libur-nasional{background:#ef4444 !important}
-.sholat-mini{background:linear-gradient(135deg,#0f5132,#198754);color:white;border-radius:12px;padding:7px 9px;margin:-22px 16px 8px;box-shadow:0 2px 8px rgba(0,0,0,.1);font-size:11px}
+.sholat-mini{background:linear-gradient(135deg,#0f5132,#198754);color:white;border-radius:12px;padding:7px 9px;margin:-28px 16px 4px;box-shadow:0 2px 8px rgba(0,0,0,.1);font-size:11px}
 .sholat-mini .row1{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
 .sholat-mini .row2{display:flex;justify-content:space-between;gap:3px;margin-top:5px;text-align:center}
 .sholat-mini .row2 div{flex:1;background:rgba(255,255,255,.14);padding:3px 1px;border-radius:6px;line-height:1.3;transition:all .3s}
@@ -96,12 +96,12 @@ body.dark .kal-tgl.libur-nasional{background:#ef4444 !important}
 .neptu-mini b{font-size:13px}
 .neptu-mini .isi{font-size:12px;line-height:1.6;color:#475569;margin-top:4px}
 .neptu-mini .isi b{color:#0f172a;font-size:12px}
-.cuaca-card{background:white;border-radius:12px;padding:9px 11px;margin:8px 16px 8px;box-shadow:0 1px 5px rgba(0,0,0,.05);border-left:3px solid #38bdf8;text-align:left}
+.cuaca-card{background:white;border-radius:12px;padding:9px 11px;margin:2px 16px 4px;box-shadow:0 1px 5px rgba(0,0,0,.05);border-left:3px solid #38bdf8;text-align:left}
 .cuaca-card .c-judul{font-size:11px;font-weight:bold;color:#0f172a;letter-spacing:.3px}
 .cuaca-card .c-suhu{font-size:15px;font-weight:bold;color:#0f172a;margin:3px 0 2px}
 .cuaca-card .c-suhu span{font-weight:normal;font-size:12px;color:#475569}
 .cuaca-card .c-detail{font-size:11px;color:#475569;line-height:1.5}
-.cuaca-card .c-warn{background:#fee2e2;color:#991b1b;font-size:11px;padding:7px;border-radius:7px;margin-top:6px;line-height:1.4;border-left:4px solid #ef4444;font-weight:bold}
+.cuaca-card .c-warn{background:#fee2e2;color:#991b1b;font-size:11px;padding:7px;border-radius:7px;margin-top:4px;margin-bottom:2px;line-height:1.4;border-left:4px solid #ef4444;font-weight:bold}
 body.dark .cuaca-card{background:#1e293b;color:#e2e8f0}
 body.dark .cuaca-card .c-judul{color:#e2e8f0}
 body.dark .cuaca-card .c-suhu{color:white}
@@ -119,8 +119,9 @@ body.dark .grafik-udan{background:#0c4a6e}
 body.dark .grafik-udan .g-judul{color:#bae6fd}
 body.dark .g-bar .g-jam{color:#cbd5e1}
 body.dark .g-bar .g-persen{color:#bae6fd}
-.cuaca-grid{display:flex;gap:6px;margin-top:6px;text-align:center}
-.cuaca-box{flex:1;padding:8px 4px;border-radius:10px;font-size:11px;line-height:1.4}
+.cuaca-grid{display:flex;gap:5px;margin-top:4px;text-align:center}
+.cuaca-box{flex:1;padding:5px 3px;border-radius:8px;font-size:10px;line-height:1.3}
+.cuaca-box b{font-size:14px}
 </style>
 </head>
 <body>
@@ -142,27 +143,24 @@ body.dark .g-bar .g-persen{color:#bae6fd}
   </div>
   <div style="text-align:center;margin-top:4px;opacity:.75;font-size:10px"><span id="sholatDate">Poncokusumo, Kab. Malang • Kemenag RI</span> • <span id="sholatStatus">🟢 Online</span> • <span style="cursor:pointer;text-decoration:underline" onclick="updateLokasiGPS()">📍 Update Lokasi</span></div>
 </div>
-
-<!-- CUACA UPGRADE - LENGKAP + TOMBOL GRAFIK -->
 <div class="cuaca-card" id="cuacaCard">
   <div class="c-judul">🌦️ CUACA PONCOKUSUMO</div>
   <div class="cuaca-grid">
-    <div class="cuaca-box" style="background:#f0f9ff"><b style="font-size:18px" id="cuacaSuhu">--°C</b><br><span id="cuacaKondisi">Memuat...</span><br><span id="cuacaFeels" style="color:#7c3aed;font-weight:bold">Rasane: --°C</span></div>
-    <div class="cuaca-box" style="background:#f0fdf4"><b style="font-size:15px" id="cuacaLembab">--%</b><br>💦 Lembab<br><b style="font-size:15px" id="cuacaAngin">--</b><br>💨 km/jam Angin</div>
-    <div class="cuaca-box" style="background:#fef2f2"><b style="font-size:18px" id="cuacaUdan">--%</b><br>🌧️ Udan<br><span style="font-size:10px">Jam 17:00<br>Cek Peringatan!</span></div>
+    <div class="cuaca-box" style="background:#f0f9ff"><b id="cuacaSuhu">--°C</b><br><span id="cuacaKondisi">Memuat...</span><br><span id="cuacaFeels" style="color:#7c3aed;font-weight:bold;font-size:10px">Rasane: --°C</span></div>
+    <div class="cuaca-box" style="background:#f0fdf4"><b id="cuacaLembab">--%</b><br>💦 Lembab<br><b id="cuacaAngin">--</b><br>💨 km/jam Angin</div>
+    <div class="cuaca-box" style="background:#fef2f2"><b id="cuacaUdan">--%</b><br>🌧️ Udan<br><span style="font-size:9px">Jam 17:00<br>Cek Peringatan!</span></div>
   </div>
-  <div style="font-size:10px;color:#94a3b8;margin-top:5px">Terakhir update: <span id="jam-update">--:--</span> WIB • Auto refresh 15 menit • <span id="cuacaDetail">💧 Udan: --% • 💨 Angin: -- km/jam • 💦 Lembab: --%</span></div>
+  <div style="font-size:9px;color:#94a3b8;margin-top:3px">Update: <span id="jam-update">--:--</span> WIB • <span id="cuacaDetail">💧 --% • 💨 -- km/jam • 💦 --% • 🌡️ Rasane: --°C</span></div>
   <div class="c-warn" id="cuacaWarn" style="display:none"></div>
-  <button id="btnGrafik" onclick="toggleGrafik()" style="background:#2563eb;width:100%;margin-top:8px">📊 LIHAT GRAFIK UDAN 12 JAM ▶️</button>
+  <button id="btnGrafik" onclick="toggleGrafik()" style="background:#2563eb;width:100%;margin-top:2px;padding:7px;font-size:12px">📊 LIHAT GRAFIK UDAN 12 JAM ▶️</button>
   <div id="wrapGrafik" style="display:none">
     <div class="grafik-udan">
       <div class="g-judul">📊 Prediksi Udan 12 Jam Kedepan - Poncokusumo</div>
       <div class="grafik-bars" id="grafikUdan">Memuat grafik...</div>
-      <div style="font-size:10px;color:#64748b;margin-top:4px">🟦 Biru = Aman &nbsp; 🟧 Oren = Siap-siap &nbsp; 🟥 Abang = Udan Deres! Gowo Jas Hujan!</div>
+      <div style="font-size:10px;color:#64748b;margin-top:4px">🟦 Aman &nbsp; 🟧 Siap-siap &nbsp; 🟥 Udan Deres!</div>
     </div>
   </div>
 </div>
-
 <div id="sec-home" class="section show">
 <div class="dashboard-box" id="dashboard-hari-ini"><b>📅 Jadwal Dino Iki</b><br><span style="font-size:13px">Loading...</span></div>
 <div style="padding:0 16px"><input id="judul" placeholder="Judul catatan..."><textarea id="isi" rows="2" placeholder="Tulis catatan..." style="min-height:56px"></textarea></div>
@@ -267,7 +265,6 @@ document.getElementById('f-bulan').value=new Date().toISOString().slice(0,7);
 function terapkanGelap(){ let gelap=localStorage.getItem('sky_gelap')==='1'; document.body.classList.toggle('dark',gelap); document.getElementById('btn-gelap').innerText=gelap?'☀️':'🌙'; let lbl=document.getElementById('label-gelap'); if(lbl) lbl.innerText=gelap?'Urip':'Mati'; }
 function toggleGelap(){ let gelap=localStorage.getItem('sky_gelap')==='1'; localStorage.setItem('sky_gelap',gelap?'0':'1'); terapkanGelap(); }
 terapkanGelap();
-// TOMBOL GRAFIK - UPGRADE BARU
 function toggleGrafik(){ let w=document.getElementById('wrapGrafik'); let b=document.getElementById('btnGrafik'); if(w.style.display==='none'){ w.style.display='block'; b.innerText='📊 SEMBUNYIKAN GRAFIK UDAN 🔼'; } else { w.style.display='none'; b.innerText='📊 LIHAT GRAFIK UDAN 12 JAM ▶️'; } }
 const LIBUR_PINDAH = {
   "2026-01-16":"Isra Mikraj Nabi Muhammad SAW","2026-02-16":"Cuti Bersama Imlek","2026-02-17":"Tahun Baru Imlek 2577","2026-03-18":"Cuti Bersama Nyepi","2026-03-19":"Hari Suci Nyepi","2026-03-20":"Cuti Bersama Idul Fitri","2026-03-21":"Idul Fitri 1447 H - 1","2026-03-22":"Idul Fitri 1447 H - 2","2026-03-23":"Cuti Bersama Idul Fitri","2026-03-24":"Cuti Bersama Idul Fitri","2026-04-03":"Wafat Yesus Kristus","2026-04-05":"Paskah","2026-05-01":"Hari Buruh Internasional","2026-05-14":"Kenaikan Yesus Kristus","2026-05-15":"Cuti Bersama Kenaikan Yesus","2026-05-27":"Idul Adha 1447 H","2026-05-28":"Cuti Bersama Idul Adha","2026-05-31":"Hari Raya Waisak","2026-06-16":"1 Muharram - Tahun Baru Islam","2026-08-25":"Maulid Nabi Muhammad SAW","2026-12-24":"Cuti Bersama Natal",
