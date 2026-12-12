@@ -6,18 +6,11 @@
 <title>Sky Note AI</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#7c3aed">
-<script>
-// FIX ONLINE - Mbusak kunci offline lawas
-localStorage.removeItem('sky_force_offline');
-localStorage.removeItem('sky_offline_full');
-if('serviceWorker' in navigator){ navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())); caches.keys().then(ks=>ks.forEach(k=>caches.delete(k))); }
-</script>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#f1f5f9;margin:0;padding-bottom:95px;font-size:13px !important}
 .header{background:#7c3aed;color:white;padding:9px 16px 16px;border-radius:0 0 24px 24px}
 .header h2{margin:0;font-size:21px !important}
-.header p{font-size:13px !important}
 #status{font-size:10px !important;padding:4px 9px;border-radius:20px;display:inline-block;margin-top:6px}
 .online{background:#22c55e}.offline{background:#ef4444}
 .card{margin:5px 12px !important;padding:8px 10px !important;border-radius:10px !important;color:white;display:flex;justify-content:space-between;align-items:center}
@@ -45,7 +38,7 @@ th{background:#7c3aed;color:white}
 .kal-hari{font-size:11px;font-weight:bold;color:#64748b;padding:5px 0}
 .kal-hari.minggu{color:#ef4444 !important}
 .kal-hari.jumat{color:#16a34a !important}
-.kal-tgl{padding:4px 2px !important;border-radius:9px !important;font-size:18px;font-weight:bold;cursor:pointer;background:#f1f5f9;position:relative;line-height:1.1;min-height:48px !important;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.kal-tgl{padding:4px 2px !important;border-radius:9px !important;font-weight:bold;cursor:pointer;background:#f1f5f9;position:relative;line-height:1.1;min-height:48px !important;display:flex;flex-direction:column;justify-content:center;align-items:center}
 .kal-tgl.kosong{background:transparent;min-height:0}
 .kal-tgl.hari-ini{background:#f97316;color:white}
 .kal-tgl.dipilih{background:#7c3aed;color:white}
@@ -116,11 +109,11 @@ body.dark .cuaca-card{background:#1e293b;color:#e2e8f0}
 </style>
 </head>
 <body>
-<div id="offline-bar">📴 OFFLINE - Data Tersimpan di HP</div>
+<div id="offline-bar">📴 MODE OFFLINE - Data Tersimpan, Tetep Iso Dibuka!</div>
 <div class="header">
 <div style="display:flex;justify-content:space-between;align-items:flex-start"><div><h2>Sky Note AI</h2><p style="margin:4px 0;opacity:.8">Halo, Imron J. 👋</p></div><button onclick="toggleGelap()" id="btn-gelap" style="background:white;color:#7c3aed;padding:9px 12px;font-size:17px;border-radius:50%">🌙</button></div>
-<span id="status">Cek...</span><br>
-<button onclick="installApp()" id="btn-install" style="background:#22c55e;display:none;margin-top:8px">📲 INSTALL APLIKASI</button>
+<span id="status">Cek...</span> <span style="font-size:10px;background:rgba(255,255,255,.25);padding:3px 7px;border-radius:20px">📴 Offline Ready</span><br>
+<button onclick="installApp()" id="btn-install" style="background:#22c55e;display:none;margin-top:8px">📲 INSTALL - Biar Offline Full!</button>
 </div>
 <div class="sholat-mini">
   <div class="row1"><span><b id="sholatLokasi">🕌 Pajaran, Malang</b> • <span id="sholatNext">Memuat...</span></span><button onclick="loadSholat(true)" style="background:rgba(255,255,255,.25);padding:4px 8px;font-size:10px">📍</button></div>
@@ -132,10 +125,10 @@ body.dark .cuaca-card{background:#1e293b;color:#e2e8f0}
     <div id="boxMaghrib">Maghrib<br><b id="tMaghrib">--:--</b></div>
     <div id="boxIsya">Isya<br><b id="tIsya">--:--</b></div>
   </div>
-  <div style="text-align:center;margin-top:4px;opacity:.75;font-size:10px"><span id="sholatDate">Poncokusumo, Kab. Malang • Kemenag RI</span> • <span id="sholatStatus">🟢 Online</span></div>
+  <div style="text-align:center;margin-top:4px;opacity:.75;font-size:10px"><span id="sholatDate">Poncokusumo • Kemenag RI</span> • <span id="sholatStatus">🟢 Online</span></div>
 </div>
 <div class="cuaca-card">
-  <div style="font-size:11px;font-weight:bold">🌦️ CUACA PONCOKUSUMO</div>
+  <div style="font-size:11px;font-weight:bold">🌦️ CUACA PONCOKUSUMO <span id="cuacaOfflineLabel" style="font-size:9px;color:#f59e0b"></span></div>
   <div class="cuaca-grid">
     <div class="cuaca-box" style="background:#f0f9ff"><b id="cuacaSuhu">--°C</b><br><span id="cuacaKondisi">Memuat...</span><br><span id="cuacaFeels" style="color:#7c3aed;font-weight:bold;font-size:10px">Rasane: --°C</span></div>
     <div class="cuaca-box" style="background:#f0fdf4"><b id="cuacaLembab">--%</b><br>💦 Lembab<br><b id="cuacaAngin">--</b><br>💨 km/jam</div>
@@ -202,10 +195,10 @@ body.dark .cuaca-card{background:#1e293b;color:#e2e8f0}
 </div>
 <div id="sec-profil" class="section">
 <div style="padding:0 16px;text-align:center">
-<div style="font-size:54px">👤</div><h3>Imron J.</h3><p>Sky Note AI</p>
+<div style="font-size:54px">👤</div><h3>Imron J.</h3><p>Sky Note AI - Offline Ready</p>
 <div class="neptu-mini"><b>🗓️ Weton & Neptu</b><div class="isi" id="neptu-hari-ini">Loading...</div><div style="margin-top:8px"><span style="font-size:12px;color:#64748b">Cek tanggal liyo:</span><input type="date" id="cek-tgl-weton" onchange="cekWetonTanggal()"><div class="isi" id="hasil-weton"></div></div></div>
 <div style="display:flex;gap:8px;justify-content:center"><button onclick="toggleGelap()" style="background:#7c3aed">🌙 Gelap: <span id="label-gelap">Mati</span></button><button onclick="pindah('home')" style="background:#f97316">🏠 Jadwal Dino Iki</button></div>
-<div class="backup-box" style="margin-top:10px"><h3 style="margin:0 0 6px">📤 BACKUP</h3><p style="font-size:12px;margin:0 0 8px"><b>data:[STRIPPED] <span id="info-backup">-</span></p><button onclick="downloadBackup()" style="background:#2563eb;width:100%">📤 DOWNLOAD BACKUP</button><button onclick="document.getElementById('file-restore').click()" style="background:#0f766e;width:100%;margin-top:6px">📥 RESTORE</button><input type="file" id="file-restore" accept=".json" style="display:none" onchange="restoreBackup(event)"><button onclick="copyBackup()" style="background:#8b5cf6;width:100%;margin-top:6px">📋 COPY BACKUP</button></div>
+<div class="backup-box" style="margin-top:10px"><h3 style="margin:0 0 6px">📤 BACKUP + OFFLINE</h3><p style="font-size:12px;margin:0 0 8px"><b>data:[STRIPPED] <span id="info-backup">-</span></p><button onclick="downloadBackup()" style="background:#2563eb;width:100%">📤 DOWNLOAD BACKUP</button><button onclick="document.getElementById('file-restore').click()" style="background:#0f766e;width:100%;margin-top:6px">📥 RESTORE</button><input type="file" id="file-restore" accept=".json" style="display:none" onchange="restoreBackup(event)"><button onclick="copyBackup()" style="background:#8b5cf6;width:100%;margin-top:6px">📋 COPY BACKUP</button></div>
 <button onclick="hapusSemua()" style="background:#ef4444;width:100%;margin-top:8px">🗑️ Hapus Kabeh Data</button>
 </div>
 </div>
@@ -218,11 +211,13 @@ body.dark .cuaca-card{background:#1e293b;color:#e2e8f0}
 </div>
 <div id="popupCatatan" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:9999" onclick="tutupCatatan()"><div style="background:white;margin:15% 16px 0 16px;padding:20px;border-radius:15px;max-height:70vh;overflow-y:auto" onclick="event.stopPropagation()"><h3 id="popupJudul" style="margin:0 0 10px"></h3><p id="popupIsi" style="line-height:1.7;font-size:15px;white-space:pre-wrap"></p><p id="popupTgl" style="font-size:12px;color:#94a3b8"></p><button onclick="tutupCatatan()" style="background:#ef4444;width:100%">❌ TUTUP</button></div></div>
 <script>
+localStorage.removeItem('sky_force_offline');
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js?v=5').then(()=>console.log('SW Offline OK')).catch(()=>console.log('SW gagal, tapi tetep jalan')); }
 let deferredPrompt;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('btn-install').style.display='block';});
 function installApp(){if(deferredPrompt)deferredPrompt.prompt();else alert("Titik 3 > Tambahkan ke Layar Utama!");}
-function cek(){let s=document.getElementById('status');let bar=document.getElementById('offline-bar');if(navigator.onLine){s.innerText="🟢 ONLINE";s.className="online";bar.style.display='none';}else{s.innerText="🔴 OFFLINE";s.className="offline";bar.style.display='block';}}
-window.addEventListener('online',()=>{cek();location.reload();});
+function cek(){let s=document.getElementById('status');let bar=document.getElementById('offline-bar');if(navigator.onLine){s.innerText="🟢 ONLINE";s.className="online";bar.style.display='none';}else{s.innerText="🔴 OFFLINE - Tetep Iso!";s.className="offline";bar.style.display='block';}}
+window.addEventListener('online',()=>{cek();loadSholat(true);loadCuaca(true);});
 window.addEventListener('offline',cek);cek();setInterval(cek,3000);
 document.getElementById('k-tgl').valueAsDate=new Date();
 document.getElementById('f-bulan').value=new Date().toISOString().slice(0,7);
@@ -232,7 +227,7 @@ terapkanGelap();
 function toggleGrafik(){let w=document.getElementById('wrapGrafik');let b=document.getElementById('btnGrafik');if(w.style.display==='none'){w.style.display='block';b.innerText='📊 SEMBUNYIKAN 🔼';}else{w.style.display='none';b.innerText='📊 LIHAT GRAFIK UDAN 12 JAM ▶️';}}
 function updatePengingatBudal(){let t=new Date();let ts=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');let kerja=JSON.parse(localStorage.getItem('sky_kerja')||'[]').filter(k=>k.tgl===ts);let agenda=JSON.parse(localStorage.getItem('sky_agenda')||'[]').filter(a=>a.tgl===ts&&!a.selesai);let semua=[];kerja.forEach(k=>semua.push({jam:k.jam,judul:k.jenis+' - '+k.ket}));agenda.forEach(a=>{if(a.jam)semua.push({jam:a.jam,judul:a.judul});});semua.sort((a,b)=>a.jam.localeCompare(b.jam));let now=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');let next=semua.find(s=>s.jam>now);let j=document.getElementById('budalJudul');let k=document.getElementById('budalKet');if(!j)return;if(next){let[jh,jm]=next.jam.split(':');let sel=(parseInt(jh)*60+parseInt(jm))-(t.getHours()*60+t.getMinutes());let teks=sel<60?sel+' menit maneh!':Math.floor(sel/60)+' jam '+(sel%60)+' menit maneh!';j.textContent='BUDAL: '+next.judul+' • Jam '+next.jam;k.textContent='⏰ Kurang '+teks+' Siap-siap!';let box=document.getElementById('pengingatBudal');if(sel<=30){box.style.background='#fee2e2';}else{box.style.background='#fffbeb';}}else{j.textContent='Gak ono jadwal maneh 😎';k.textContent='Santai, Bosku!';}}
 setInterval(updatePengingatBudal,60000);setTimeout(updatePengingatBudal,500);
-const LIBUR_PINDAH={"2026-01-16":"Isra Mikraj","2026-02-17":"Imlek","2026-03-19":"Nyepi","2026-03-21":"Idul Fitri 1","2026-03-22":"Idul Fitri 2","2026-04-03":"Wafat Yesus","2026-05-01":"Hari Buruh","2026-05-14":"Kenaikan Yesus","2026-05-27":"Idul Adha","2026-05-31":"Waisak","2026-06-16":"1 Muharram","2026-08-25":"Maulid Nabi","2026-12-24":"Cuti Natal","2027-01-05":"Isra Mikraj","2027-03-10":"Idul Fitri 1","2027-03-11":"Idul Fitri 2","2027-05-17":"Idul Adha","2027-06-06":"1 Muharram"};
+const LIBUR_PINDAH={"2026-01-16":"Isra Mikraj","2026-02-17":"Imlek","2026-03-19":"Nyepi","2026-03-21":"Idul Fitri 1","2026-03-22":"Idul Fitri 2","2026-04-03":"Wafat Yesus","2026-05-01":"Hari Buruh","2026-05-14":"Kenaikan Yesus","2026-05-27":"Idul Adha","2026-05-31":"Waisak","2026-06-16":"1 Muharram","2026-08-25":"Maulid Nabi","2026-12-24":"Cuti Natal"};
 function cekLiburNasional(s){if(LIBUR_PINDAH[s])return LIBUR_PINDAH[s];let b=s.slice(5);if(b==="01-01")return"Tahun Baru";if(b==="06-01")return"Hari Pancasila";if(b==="08-17")return"Hari Kemerdekaan";if(b==="12-25")return"Natal";return null;}
 function isMinggu(s){return new Date(s+"T00:00:00").getDay()===0;}
 const PASARAN=["Pahing","Pon","Wage","Kliwon","Legi"];
@@ -269,7 +264,7 @@ async function loadSholat(){
     let el=document.getElementById(aktif);if(el)el.classList.add('aktif-sholat');
   }
   let simp=JSON.parse(localStorage.getItem('sky_sholat')||'null');let tgl=new Date().toISOString().slice(0,10);
-  if(simp&&simp.tgl===tgl)tampilkan(simp.timings,simp.hijri,'📴 Cache');
+  if(simp&&simp.tgl===tgl)tampilkan(simp.timings,simp.hijri,navigator.onLine?'📴 Cache':'📴 Offline - Cache');
   if(!navigator.onLine)return;
   try{let r=await fetch(`https://api.aladhan.com/v1/timings?latitude=${lokasiSholat.lat}&longitude=${lokasiSholat.lon}&method=20`);let d=await r.json();let hijri=d.data.date.hijri.day+' '+d.data.date.hijri.month.en+' '+d.data.date.hijri.year+' H';localStorage.setItem('sky_sholat',JSON.stringify({tgl:tgl,timings:d.data.timings,hijri:hijri}));tampilkan(d.data.timings,hijri,'🟢 Online');}catch(e){}
 }
@@ -323,7 +318,7 @@ function hapusSemua(){if(confirm("Hapus kabeh? Backup disik!")){localStorage.cle
 async function loadCuaca(){
   let lat=lokasiSholat.lat||-8.0312;let lon=lokasiSholat.lon||112.78;
   let cache=JSON.parse(localStorage.getItem('sky_cuaca')||'null');
-  if(cache)tampilCuaca(cache.data,true);
+  if(cache){tampilCuaca(cache.data,true);let lbl=document.getElementById('cuacaOfflineLabel');if(lbl&&!navigator.onLine)lbl.textContent='📴 Offline - Cache';}
   if(!navigator.onLine)return;
   try{let r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code,wind_speed_10m,apparent_temperature&hourly=precipitation_probability&timezone=auto`);let j=await r.json();let data={suhu:Math.round(j.current.temperature_2m),feels:Math.round(j.current.apparent_temperature),kode:j.current.weather_code,udan:j.current.precipitation_probability??0,angin:Math.round(j.current.wind_speed_10m),lembab:j.current.relative_humidity_2m,hourly:j.hourly};localStorage.setItem('sky_cuaca',JSON.stringify({waktu:Date.now(),data:data}));tampilCuaca(data,[STRIPPED]
 }
