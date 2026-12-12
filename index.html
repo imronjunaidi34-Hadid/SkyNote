@@ -21,10 +21,10 @@ body{background:#f1f5f9;margin:0;padding-bottom:95px}
 .note-card{background:white;margin:8px 16px;padding:11px 13px;border-radius:13px;box-shadow:0 1px 6px rgba(0,0,0,.05)}
 input,textarea,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #ddd;margin-top:6px;background:#f1f5f9;font-size:14px}
 button{border:none;padding:11px;border-radius:10px;color:white;font-weight:bold;cursor:pointer}
-.nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;align-items:center;padding:8px;box-shadow:0 -2px 10px rgba(0,0,0,.1)}
-.nav button{background:none;color:#0f172a;font-size:20px;padding:6px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;align-items:center;padding:8px 4px;box-shadow:0 -2px 10px rgba(0,0,0,.1)}
+.nav button{background:none;color:#0f172a;font-size:20px;padding:6px 2px;flex:1}
 .nav button.aktif{color:#7c3aed}
-.plus{background:#7c3aed !important;color:white !important;width:50px;height:50px;border-radius:50%;font-size:26px;margin-top:-26px}
+.plus{background:#7c3aed !important;color:white !important;width:50px;height:50px;min-width:50px;border-radius:50%;font-size:26px;margin-top:-26px;flex:none !important}
 .section{display:none}.show{display:block}
 table{width:100%;border-collapse:collapse;background:white;border-radius:10px;overflow:hidden;margin-top:8px}
 th,td{border:1px solid #e2e8f0;padding:7px;font-size:12px;text-align:left}
@@ -96,18 +96,17 @@ body.dark .kal-tgl.libur-nasional{background:#ef4444 !important}
 .neptu-mini b{font-size:13px}
 .neptu-mini .isi{font-size:12px;line-height:1.6;color:#475569;margin-top:4px}
 .neptu-mini .isi b{color:#0f172a;font-size:12px}
-.cuaca-card{background:white;border-radius:12px;padding:9px 11px;margin:8px 16px 8px;box-shadow:0 1px 5px rgba(0,0,0,.05);border-left:3px solid #38bdf8;text-align:left}
-.cuaca-card .c-judul{font-size:11px;font-weight:bold;color:#0f172a;letter-spacing:.3px}
-.cuaca-card .c-suhu{font-size:15px;font-weight:bold;color:#0f172a;margin:3px 0 2px}
-.cuaca-card .c-suhu span{font-weight:normal;font-size:12px;color:#475569}
-.cuaca-card .c-detail{font-size:11px;color:#475569;line-height:1.5}
-.cuaca-card .c-warn{background:#fef9c3;color:#854d0e;font-size:11px;padding:5px 7px;border-radius:7px;margin-top:5px;line-height:1.4}
+.cuaca-card{background:white;border-radius:12px;padding:12px;margin:8px 16px;box-shadow:0 1px 5px rgba(0,0,0,.05);border-left:3px solid #38bdf8;text-align:left}
+.cuaca-card .c-judul{font-size:13px;font-weight:bold;color:#0f172a;letter-spacing:.3px}
+.cuaca-card .c-suhu{font-size:18px;font-weight:bold;color:#0f172a;margin:4px 0 2px}
+.cuaca-card .c-suhu span{font-weight:normal;font-size:13px;color:#475569}
+.cuaca-card .c-detail{font-size:12px;color:#475569;line-height:1.6}
+.cuaca-card .c-warn{background:#fef9c3;color:#854d0e;font-size:11px;padding:6px 8px;border-radius:7px;margin-top:5px;line-height:1.4}
 body.dark .cuaca-card{background:#1e293b;color:#e2e8f0}
 body.dark .cuaca-card .c-judul{color:#e2e8f0}
 body.dark .cuaca-card .c-suhu{color:white}
 body.dark .cuaca-card .c-suhu span{color:#94a3b8}
 body.dark .cuaca-card .c-detail{color:#cbd5e1}
-/* GRAFIK UDAN BARU */
 .grafik-udan{margin-top:8px;background:#f0f9ff;border-radius:10px;padding:8px}
 .grafik-udan .g-judul{font-size:11px;font-weight:bold;color:#0369a1;margin-bottom:6px}
 .grafik-bars{display:flex;align-items:flex-end;gap:4px;height:70px}
@@ -120,6 +119,10 @@ body.dark .grafik-udan{background:#0c4a6e}
 body.dark .grafik-udan .g-judul{color:#bae6fd}
 body.dark .g-bar .g-jam{color:#cbd5e1}
 body.dark .g-bar .g-persen{color:#bae6fd}
+#pengingatBudal{display:flex;gap:5px;margin:4px 16px;align-items:center;background:#fffbeb;border:1px solid #fde68a;padding:6px 8px;border-radius:8px}
+#budalJudul{font-size:12px;line-height:1.3}
+#budalKet{font-size:11px;line-height:1.3}
+#pengingatBudal button{padding:5px 9px;font-size:11px;border-radius:6px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -141,6 +144,21 @@ body.dark .g-bar .g-persen{color:#bae6fd}
   </div>
   <div style="text-align:center;margin-top:4px;opacity:.75;font-size:10px"><span id="sholatDate">Poncokusumo, Kab. Malang • Kemenag RI</span> • <span id="sholatStatus">🟢 Online</span> • <span style="cursor:pointer;text-decoration:underline" onclick="updateLokasiGPS()">📍 Update Lokasi</span></div>
 </div>
+<!-- CUACA DI HAPUS DARI SINI - PINDAH KE TOMBOL BAWAH -->
+<div id="pengingatBudal">
+  <span style="font-size:16px">⏰</span>
+  <div style="flex:1;line-height:1.3"><b id="budalJudul">Gak ono jadwal maneh 😎</b><br><span style="color:#64748b" id="budalKet">Santai, Bosku!</span></div>
+  <button onclick="alert('Semangat budal, Bosku! 🛵')" style="background:#22c55e">✅ Wes Budal</button>
+</div>
+<div id="sec-home" class="section show">
+<div class="dashboard-box" id="dashboard-hari-ini"><b>📅 Jadwal Dino Iki</b><br><span style="font-size:13px">Loading...</span></div>
+<div style="padding:0 16px"><input id="judul" placeholder="Judul catatan..."><textarea id="isi" rows="2" placeholder="Tulis catatan..." style="min-height:56px"></textarea></div>
+<div class="card teal" onclick="pindah('kerja')"><div><b>💼 Kerja Harian</b><br><span>SPX (GUDANG), Sekolah, Diniyah</span></div><span class="badge">PUENTING!</span></div>
+<div style="padding:0 16px"><button id="btn-simpan-catatan" onclick="simpan()" style="background:#7c3aed;width:100%">💾 SIMPAN CATATAN</button><button id="btn-batal-edit" onclick="batalEditCatatan()" style="background:#64748b;width:100%;display:none;margin-top:6px">❌ Batal Edit</button></div>
+<div id="list"></div>
+</div>
+<div id="sec-cuaca" class="section">
+<div style="padding:0 16px"><h3>🌦️ Cuaca Poncokusumo</h3><p style="font-size:12px;color:#64748b;margin:0">Halaman Cuaca Dewe - Pencet tombol 🌦️ neng bawah!</p></div>
 <div class="cuaca-card" id="cuacaCard">
   <div class="c-judul">🌦️ CUACA PONCOKUSUMO</div>
   <div class="c-suhu"><span id="cuacaSuhu">--°C</span> <span id="cuacaKondisi">- Memuat...</span></div>
@@ -152,13 +170,8 @@ body.dark .g-bar .g-persen{color:#bae6fd}
     <div class="grafik-bars" id="grafikUdan">Memuat grafik...</div>
     <div style="font-size:10px;color:#64748b;margin-top:4px">🟦 Biru = Aman &nbsp; 🟧 Oren = Siap-siap &nbsp; 🟥 Abang = Udan Deres! Gowo Jas Hujan!</div>
   </div>
+  <button onclick="loadCuaca(true)" style="background:#38bdf8;width:100%;margin-top:8px">🔄 REFRESH CUACA</button>
 </div>
-<div id="sec-home" class="section show">
-<div class="dashboard-box" id="dashboard-hari-ini"><b>📅 Jadwal Dino Iki</b><br><span style="font-size:13px">Loading...</span></div>
-<div style="padding:0 16px"><input id="judul" placeholder="Judul catatan..."><textarea id="isi" rows="2" placeholder="Tulis catatan..." style="min-height:56px"></textarea></div>
-<div class="card teal" onclick="pindah('kerja')"><div><b>💼 Kerja Harian</b><br><span>SPX (GUDANG), Sekolah, Diniyah</span></div><span class="badge">PUENTING!</span></div>
-<div style="padding:0 16px"><button id="btn-simpan-catatan" onclick="simpan()" style="background:#7c3aed;width:100%">💾 SIMPAN CATATAN</button><button id="btn-batal-edit" onclick="batalEditCatatan()" style="background:#64748b;width:100%;display:none;margin-top:6px">❌ Batal Edit</button></div>
-<div id="list"></div>
 </div>
 <div id="sec-agenda" class="section">
 <div style="padding:0 16px">
@@ -232,8 +245,9 @@ body.dark .g-bar .g-persen{color:#bae6fd}
 </div>
 <div class="nav">
 <button id="btn-home" class="aktif" onclick="pindah('home')">🏠<br><span style="font-size:10px">Home</span></button>
-<button id="btn-agenda" onclick="pindah('agenda')">📅<br><span style="font-size:10px">Agenda</span></button>
+<button id="btn-cuaca" onclick="pindah('cuaca')">🌦️<br><span style="font-size:10px">Cuaca</span></button>
 <button class="plus" onclick="pindah('home');document.getElementById('isi').focus()">+</button>
+<button id="btn-agenda" onclick="pindah('agenda')">📅<br><span style="font-size:10px">Agenda</span></button>
 <button id="btn-kerja" onclick="pindah('kerja')">💼<br><span style="font-size:10px">Kerja</span></button>
 <button id="btn-profil" onclick="pindah('profil')">👤<br><span style="font-size:10px">Profil</span></button>
 </div>
@@ -246,7 +260,7 @@ body.dark .g-bar .g-persen{color:#bae6fd}
   </div>
 </div>
 <script>
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').then(()=>console.log('SW OK')); }
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js?v=9').then(()=>console.log('SW OK')); }
 let deferredPrompt;
 window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferredPrompt=e; document.getElementById('btn-install').style.display='block'; });
 function installApp(){ if(deferredPrompt){ deferredPrompt.prompt(); } else { alert("Pencet titik 3 Chrome > Tambahkan ke Layar Utama!"); } }
@@ -257,6 +271,8 @@ document.getElementById('f-bulan').value=new Date().toISOString().slice(0,7);
 function terapkanGelap(){ let gelap=localStorage.getItem('sky_gelap')==='1'; document.body.classList.toggle('dark',gelap); document.getElementById('btn-gelap').innerText=gelap?'☀️':'🌙'; let lbl=document.getElementById('label-gelap'); if(lbl) lbl.innerText=gelap?'Urip':'Mati'; }
 function toggleGelap(){ let gelap=localStorage.getItem('sky_gelap')==='1'; localStorage.setItem('sky_gelap',gelap?'0':'1'); terapkanGelap(); }
 terapkanGelap();
+function updatePengingatBudal(){ try{ let t=new Date(); let ts=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'); let kerja=JSON.parse(localStorage.getItem('sky_kerja')||'[]').filter(function(k){return k.tgl===ts;}); let agenda=JSON.parse(localStorage.getItem('sky_agenda')||'[]').filter(function(a){return a.tgl===ts&&!a.selesai;}); let semua=[]; kerja.forEach(function(k){semua.push({jam:k.jam,judul:k.jenis+' - '+k.ket});}); agenda.forEach(function(a){if(a.jam)semua.push({jam:a.jam,judul:a.judul});}); semua.sort(function(a,b){return a.jam.localeCompare(b.jam);}); let now=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0'); let next=null; for(let i=0;i<semua.length;i++){ if(semua[i].jam>now){next=semua[i];break;} } let j=document.getElementById('budalJudul'); let k=document.getElementById('budalKet'); if(!j)return; if(next){ let jh=parseInt(next.jam.split(':')[0]); let jm=parseInt(next.jam.split(':')[1]); let sel=(jh*60+jm)-(t.getHours()*60+t.getMinutes()); let teks=sel<60?sel+' menit maneh!':Math.floor(sel/60)+' jam '+(sel%60)+' menit maneh!'; j.textContent='BUDAL: '+next.judul+' • Jam '+next.jam; k.textContent='⏰ Kurang '+teks+' Siap-siap!'; document.getElementById('pengingatBudal').style.background=sel<=30?'#fee2e2':'#fffbeb'; } else { j.textContent='Gak ono jadwal maneh 😎'; k.textContent='Santai, Bosku!'; } }catch(e){} }
+setInterval(updatePengingatBudal,60000); setTimeout(updatePengingatBudal,500);
 const LIBUR_PINDAH = {
   "2026-01-16":"Isra Mikraj Nabi Muhammad SAW","2026-02-16":"Cuti Bersama Imlek","2026-02-17":"Tahun Baru Imlek 2577","2026-03-18":"Cuti Bersama Nyepi","2026-03-19":"Hari Suci Nyepi","2026-03-20":"Cuti Bersama Idul Fitri","2026-03-21":"Idul Fitri 1447 H - 1","2026-03-22":"Idul Fitri 1447 H - 2","2026-03-23":"Cuti Bersama Idul Fitri","2026-03-24":"Cuti Bersama Idul Fitri","2026-04-03":"Wafat Yesus Kristus","2026-04-05":"Paskah","2026-05-01":"Hari Buruh Internasional","2026-05-14":"Kenaikan Yesus Kristus","2026-05-15":"Cuti Bersama Kenaikan Yesus","2026-05-27":"Idul Adha 1447 H","2026-05-28":"Cuti Bersama Idul Adha","2026-05-31":"Hari Raya Waisak","2026-06-16":"1 Muharram - Tahun Baru Islam","2026-08-25":"Maulid Nabi Muhammad SAW","2026-12-24":"Cuti Bersama Natal",
   "2027-01-05":"Isra Mikraj Nabi Muhammad SAW","2027-02-05":"Cuti Bersama Imlek","2027-02-06":"Tahun Baru Imlek 2578","2027-03-08":"Hari Suci Nyepi","2027-03-09":"Cuti Bersama Idul Fitri","2027-03-10":"Idul Fitri 1448 H - 1","2027-03-11":"Idul Fitri 1448 H - 2","2027-03-12":"Cuti Bersama Idul Fitri","2027-03-15":"Cuti Bersama Idul Fitri","2027-03-25":"Cuti Bersama Wafat Yesus","2027-03-26":"Wafat Yesus Kristus","2027-03-28":"Paskah","2027-05-01":"Hari Buruh Internasional","2027-05-06":"Kenaikan Yesus Kristus","2027-05-17":"Idul Adha 1448 H","2027-05-18":"Cuti Bersama Idul Adha","2027-05-19":"Cuti Bersama Waisak","2027-05-20":"Hari Raya Waisak","2027-06-06":"1 Muharram - Tahun Baru Islam","2027-08-15":"Maulid Nabi Muhammad SAW","2027-12-24":"Cuti Bersama Natal","2027-12-26":"Isra Mikraj Nabi Muhammad SAW"
@@ -295,7 +311,7 @@ let dashboardOffset=0;
 function geserDashboard(delta){ dashboardOffset+=delta; updateDashboard(); }
 function resetDashboard(){ dashboardOffset=0; updateDashboard(); }
 function updateDashboard(){ let base=new Date(); base.setDate(base.getDate()+dashboardOffset); let tglStr=base.getFullYear()+'-'+String(base.getMonth()+1).padStart(2,'0')+'-'+String(base.getDate()).padStart(2,'0'); let agenda=JSON.parse(localStorage.getItem('sky_agenda')||'[]').filter(a=>a.tgl===tglStr || (isLibur(a) && tglStr>=(a.tgl) && tglStr<=(a.tgl_sampai||a.tgl))); let kerja=JSON.parse(localStorage.getItem('sky_kerja')||'[]').filter(k=>k.tgl===tglStr); let libur=cekLibur(tglStr); let liburNasional=cekLiburNasional(tglStr); let el=document.getElementById('dashboard-hari-ini'); let namaHari=base.toLocaleString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); let labelHari=dashboardOffset===0?'Jadwal Dino Iki':dashboardOffset===1?'Jadwal Sesuk':dashboardOffset===-1?'Jadwal Wingi':'Jadwal '+namaHari; let html=`<div style="display:flex;justify-content:space-between;align-items:center"><button class="btn-panah" onclick="geserDashboard(-1)">◀</button><div style="text-align:center;flex:1"><b style="font-size:15px">📅 ${labelHari}</b><br><span style="font-size:11px;color:#64748b">${namaHari} • ${getTanggalJawa(tglStr)} ${getNamaBulanJawa(tglStr)} - ${getPasaran(tglStr)} • ${getTanggalHijriah(tglStr)} ${getNamaBulanHijriah(tglStr)} (${toArab(getTanggalHijriah(tglStr))})</span></div><button class="btn-panah" onclick="geserDashboard(1)">▶</button></div>`; if(dashboardOffset!==0) html+=`<div style="text-align:center;margin-top:4px"><button onclick="resetDashboard()" style="background:#64748b;padding:5px 10px;font-size:11px">↩️ Balik neng Dino Iki</button></div>`; if(liburNasional){ html+=`<div style="margin-top:6px;background:#fee2e2;padding:6px;border-radius:8px"><b class="teks-merah">🔴 TANGGAL MERAH - ${liburNasional}</b></div>`; } else if(isMinggu(tglStr)){ html+=`<div style="margin-top:6px;background:#fee2e2;padding:6px;border-radius:8px"><b class="teks-merah">🔴 MINGGU - LIBUR</b></div>`; } if(libur.length>0){ html+=`<div style="margin-top:6px;background:#faf5ff;padding:6px;border-radius:8px"><b class="teks-libur">🏖️ LIBUR PRIBADI:</b><br><span style="font-size:13px">`+libur.map(l=>`• ${l.judul} (${l.tgl}${l.tgl_sampai && l.tgl_sampai!==l.tgl?' s/d '+l.tgl_sampai:''})${l.ket?' - '+l.ket:''}`).join('<br>')+`</span></div>`; } if(agenda.length===0 && kerja.length===0 && libur.length===0 && !liburNasional && !isMinggu(tglStr)){ html+=`<div style="margin-top:6px"><span style="font-size:13px;color:#64748b">Gak ono jadwal ${dashboardOffset===0?'dino iki':dashboardOffset===1?'sesuk':'dino iku'}. Santai, Cik Boss! 😎</span></div>`; } else { let agendaBiasa=agenda.filter(a=>!isLibur(a)); if(agendaBiasa.length>0) html+=`<div style="margin-top:6px"><b class="teks-agenda" style="font-size:13px">📅 Agenda (${agendaBiasa.length}):</b><br><span style="font-size:13px">`+agendaBiasa.map(a=>`• ${a.jam? a.jam+' - ':''}${a.judul}${a.ket?' - '+a.ket:''} ${a.selesai?'✅':''}`).join('<br>')+`</span></div>`; if(kerja.length>0) html+=`<div style="margin-top:5px"><b style="font-size:13px">💼 Kerja (${kerja.length}):</b><br><span style="font-size:13px">`+kerja.map(k=>`<span class="${kelasTeksKerja(k.jenis)}">• ${k.jenis}</span> ${k.jam?`(${k.jam})`:''} : ${k.ket}`).join('<br>')+`</span></div>`; } el.innerHTML=html; }
-function pindah(n){ document.querySelectorAll('.section').forEach(e=>e.classList.remove('show')); document.getElementById('sec-'+n).classList.add('show'); document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('aktif')); let btn=document.getElementById('btn-'+n); if(btn) btn.classList.add('aktif'); window.scrollTo(0,0); if(n==='kerja') renderKalenderKerja(); if(n==='profil'){ updateInfoBackup(); tampilkanNeptuHariIni(); } if(n==='home'){ dashboardOffset=0; updateDashboard(); } }
+function pindah(n){ document.querySelectorAll('.section').forEach(e=>e.classList.remove('show')); document.getElementById('sec-'+n).classList.add('show'); document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('aktif')); let btn=document.getElementById('btn-'+n); if(btn) btn.classList.add('aktif'); window.scrollTo(0,0); if(n==='kerja') renderKalenderKerja(); if(n==='profil'){ updateInfoBackup(); tampilkanNeptuHariIni(); } if(n==='home'){ dashboardOffset=0; updateDashboard(); } if(n==='cuaca'){ loadCuaca(true); } }
 function kumpulkanData(){ return {app:'Sky Note AI',pemilik:'Imron J.',tanggal_backup:new Date().toLocaleString('id-ID'),catatan:JSON.parse(localStorage.getItem('sky_final')||'[]'),agenda:JSON.parse(localStorage.getItem('sky_agenda')||'[]'),kerja:JSON.parse(localStorage.getItem('sky_kerja')||'[]')}; }
 function updateInfoBackup(){ let d=kumpulkanData(); let el=document.getElementById('info-backup'); if(el) el.innerText=`${d.catatan.length} Catatan, ${d.agenda.length} Agenda, ${d.kerja.length} Kerja`; }
 function downloadBackup(){ let data=kumpulkanData(); let teks=JSON.stringify(data,null,2); let blob=new Blob([teks],{type:'application/json'}); let url=URL.createObjectURL(blob); let a=document.createElement('a'); let tgl=new Date().toISOString().slice(0,10); a.href=url; a.download=`SkyNote-Backup-${tgl}.json`; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url); alert("✅ Backup Berhasil!"); }
@@ -323,7 +339,7 @@ function cekJamManual(){ let jamSel=document.getElementById('k-jam'); let manual
 function getJamAkhir(){ let jamSel=document.getElementById('k-jam').value; if(jamSel==='MANUAL'){ return document.getElementById('k-jam-manual').value||"08:00"; } return jamSel; }
 function cekKetManual(){ let ketSel=document.getElementById('k-ket'); let manual=document.getElementById('k-ket-manual'); if(ketSel.value==='MANUAL'){ manual.style.display='block'; manual.focus(); ketSel.style.background='#0f172a'; } else { manual.style.display='none'; ketSel.style.background=warnaJenis(); } }
 function getKetAkhir(){ let ketSel=document.getElementById('k-ket').value; if(ketSel==='MANUAL'){ return document.getElementById('k-ket-manual').value.trim(); } return ketSel; }
-function simpanKerja(){ let tgl=document.getElementById('k-tgl').value; let jenis=document.getElementById('k-jenis').value; let jam=getJamAkhir(); let ket=getKetAkhir(); if(!tgl||!ket) return alert("Isi Tanggal + Keterangan! Nek pilih Manual, isi kolom manual e!"); let libur=cekLibur(tgl); let liburNasional=cekLiburNasional(tgl); if(liburNasional && !confirm(`⚠️ Tanggal ${tgl} iku TANGGAL MERAH: ${liburNasional}\nTetep simpan kerja?`)) return; if(libur.length>0 && !confirm(`⚠️ Tanggal ${tgl} iku LIBUR: ${libur.map(l=>l.judul).join(', ')}\nTetep simpan kerja?`)) return; let data=JSON.parse(localStorage.getItem('sky_kerja')||'[]'); data.push({tgl:tgl,jenis:jenis,jam:jam,ket:ket}); localStorage.setItem('sky_kerja',JSON.stringify(data)); document.getElementById('k-ket-manual').value=""; document.getElementById('k-ket-manual').style.display='none'; isiOtomatis(); tampilkanKerja(); renderKalenderKerja(); updateDashboard(); alert(`Kerja Kesimpen! ${jenis} Jam ${jam}`); }
+function simpanKerja(){ let tgl=document.getElementById('k-tgl').value; let jenis=document.getElementById('k-jenis').value; let jam=getJamAkhir(); let ket=getKetAkhir(); if(!tgl||!ket) return alert("Isi Tanggal + Keterangan! Nek pilih Manual, isi kolom manual e!"); let libur=cekLibur(tgl); let liburNasional=cekLiburNasional(tgl); if(liburNasional && !confirm(`⚠️ Tanggal ${tgl} iku TANGGAL MERAH: ${liburNasional}\nTetep simpan kerja?`)) return; if(libur.length>0 && !confirm(`⚠️ Tanggal ${tgl} iku LIBUR: ${libur.map(l=>l.judul).join(', ')}\nTetep simpan kerja?`)) return; let data=JSON.parse(localStorage.getItem('sky_kerja')||'[]'); data.push({tgl:tgl,jenis:jenis,jam:jam,ket:ket}); localStorage.setItem('sky_kerja',JSON.stringify(data)); document.getElementById('k-ket-manual').value=""; document.getElementById('k-ket-manual').style.display='none'; isiOtomatis(); tampilkanKerja(); renderKalenderKerja(); updateDashboard(); updatePengingatBudal(); alert(`Kerja Kesimpen! ${jenis} Jam ${jam}`); }
 function tampilkanKerja(){ let data=JSON.parse(localStorage.getItem('sky_kerja')||'[]'); let fb=document.getElementById('f-bulan').value; let fj=document.getElementById('f-jenis').value; let filtered=data.filter(d=>{ if(fb && !d.tgl.startsWith(fb)) return false; if(fj!=="Semua" && d.jenis!==fj) return false; return true; }); let gabung={}; filtered.forEach(d=>{ if(!gabung[d.tgl]) gabung[d.tgl]=[]; gabung[d.tgl].push(`<span class="${kelasTeksKerja(d.jenis)}">${d.jenis}</span> ${d.jam?`(${d.jam})`:''} : ${d.ket}`); }); let tanggalUrut=Object.keys(gabung).sort((a,b)=>a.localeCompare(b)); let html=`<table><tr><th>Tanggal</th><th>Kerja / Keterangan</th><th>Aksi</th></tr>`; tanggalUrut.forEach(tgl=>{ html+=`<tr><td><b>${tgl}</b></td><td>${gabung[tgl].join('<br>---<br>')}</td><td><button onclick="hapusKerja('${tgl}')" style="background:#ef4444;padding:6px">Hapus</button></td></tr>`; }); html+=`</table><p style="font-size:12px">Total: ${tanggalUrut.length} hari kerja - Urut tanggal 01 -> 31</p>`; document.getElementById('hasilKerja').innerHTML=html; load(); }
 function hapusKerja(tgl){ if(!confirm("Hapus kerja tanggal "+tgl+"?")) return; let data=JSON.parse(localStorage.getItem('sky_kerja')||'[]'); data=data.filter(d=>d.tgl!==tgl); localStorage.setItem('sky_kerja',JSON.stringify(data)); tampilkanKerja(); renderKalenderKerja(); updateDashboard(); }
 function bukaCatatan(i){ let d=JSON.parse(localStorage.getItem('sky_final')||'[]'); let n=d[i]; document.getElementById('popupJudul').innerText=n.judul; document.getElementById('popupIsi').innerText=n.isi; document.getElementById('popupTgl').innerText=n.tgl||''; document.getElementById('popupCatatan').style.display='block'; }
@@ -335,15 +351,17 @@ function coretAgenda(i){ let d=JSON.parse(localStorage.getItem('sky_agenda')||'[
 function hapusAgenda(i){ if(!confirm("Hapus agenda iki?")) return; let d=JSON.parse(localStorage.getItem('sky_agenda')||'[]'); d.splice(i,1); localStorage.setItem('sky_agenda',JSON.stringify(d)); loadAgenda(); renderKalenderKerja(); updateDashboard(); }
 function cari(){ let q=document.getElementById('cariInput').value.toLowerCase(); let data=JSON.parse(localStorage.getItem('sky_final')||'[]'); let h=""; data.forEach((n,i)=>{ if(n.judul.toLowerCase().includes(q)||n.isi.toLowerCase().includes(q)){ h+=`<div class="note-card" onclick="bukaCatatan(${i})" style="cursor:pointer"><b>${n.judul}</b><br>${n.isi.slice(0,100)}...<br><small style="color:#8b5cf6;font-weight:bold">👆 Pencet kanggo moco lengkap!</small></div>`; } }); document.getElementById('hasilCari').innerHTML=h||"<p>Gak ketemu</p>"; }
 function hapusSemua(){if(confirm("Hapus kabeh data? PASTIKNO WES BACKUP DISIK!")){localStorage.clear();load();loadAgenda();tampilkanKerja();renderKalenderKerja();updateInfoBackup();updateDashboard();}}
-async function loadCuaca(){
+async function loadCuaca(force){
   let lat = lokasiSholat.lat || -8.0312;
   let lon = lokasiSholat.lon || 112.7800;
   let cache = JSON.parse(localStorage.getItem('sky_cuaca')||'null');
   let now = Date.now();
-  if(cache && (now - cache.waktu < 15*60*1000) && cache.lat === lat){
+  if(cache && !force && (now - cache.waktu < 15*60*1000) && cache.lat === lat){
     tampilCuaca(cache.data);
     return;
   }
+  if(cache) tampilCuaca(cache.data);
+  if(!navigator.onLine) return;
   try{
     let url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code,wind_speed_10m&hourly=precipitation_probability&timezone=auto`;
     let r = await fetch(url);
@@ -391,7 +409,6 @@ function tampilCuaca(d){
     } else {
       warn.style.display = 'none';
     }
-    // GRAFIK UDAN BARU
     let grafikEl = document.getElementById('grafikUdan');
     if(grafikEl){
       let htmlGrafik = '';
@@ -415,7 +432,7 @@ function tampilCuaca(d){
 }
 loadCuaca();
 setInterval(loadCuaca, 15*60*1000);
-load();loadAgenda();tampilkanKerja();renderKalenderKerja();updateInfoBackup();updateDashboard();isiOtomatis();tampilkanNeptuHariIni();
+load();loadAgenda();tampilkanKerja();renderKalenderKerja();updateInfoBackup();updateDashboard();isiOtomatis();tampilkanNeptuHariIni();updatePengingatBudal();
 </script>
 </body>
 </html>
