@@ -7,37 +7,37 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#7c3aed">
 <script>
-// LANGSUNG FIX: Mbusak cache rusak + mbukak kunci offline
+// FIX ONLINE - Mbusak kunci offline lawas
 localStorage.removeItem('sky_force_offline');
 localStorage.removeItem('sky_offline_full');
-if('serviceWorker' in navigator){
-  navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));
-  caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)));
-}
+if('serviceWorker' in navigator){ navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())); caches.keys().then(ks=>ks.forEach(k=>caches.delete(k))); }
 </script>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f1f5f9;margin:0;padding-bottom:95px}
-.header{background:#7c3aed;color:white;padding:12px 18px 22px;border-radius:0 0 24px 24px}
-#status{font-size:11px;padding:4px 9px;border-radius:20px;display:inline-block;margin-top:6px}
+body{background:#f1f5f9;margin:0;padding-bottom:95px;font-size:13px !important}
+.header{background:#7c3aed;color:white;padding:9px 16px 16px;border-radius:0 0 24px 24px}
+.header h2{margin:0;font-size:21px !important}
+.header p{font-size:13px !important}
+#status{font-size:10px !important;padding:4px 9px;border-radius:20px;display:inline-block;margin-top:6px}
 .online{background:#22c55e}.offline{background:#ef4444}
-.card{margin:8px 16px;padding:12px 14px;border-radius:14px;color:white;display:flex;justify-content:space-between;align-items:center}
+.card{margin:5px 12px !important;padding:8px 10px !important;border-radius:10px !important;color:white;display:flex;justify-content:space-between;align-items:center}
 .teal{background:#0f766e}
 .badge{background:rgba(0,0,0,.35);padding:4px 8px;border-radius:20px;font-size:10px}
-.note-card{background:white;margin:8px 16px;padding:11px 13px;border-radius:13px;box-shadow:0 1px 6px rgba(0,0,0,.05)}
-input,textarea,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #ddd;margin-top:6px;background:#f1f5f9;font-size:14px}
-button{border:none;padding:11px;border-radius:10px;color:white;font-weight:bold;cursor:pointer}
+.note-card{background:white;margin:5px 12px !important;padding:7px 9px !important;border-radius:10px !important;box-shadow:0 1px 6px rgba(0,0,0,.05);font-size:12px !important}
+.note-card b{font-size:13px !important}
+input,textarea,select{width:100%;padding:8px 10px !important;border-radius:8px !important;border:1px solid #ddd;margin-top:6px;background:#f1f5f9;font-size:13px !important}
+button{border:none;padding:9px !important;border-radius:8px !important;color:white;font-weight:bold;cursor:pointer;font-size:13px !important}
 .nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;align-items:center;padding:8px;box-shadow:0 -2px 10px rgba(0,0,0,.1)}
-.nav button{background:none;color:#0f172a;font-size:20px;padding:6px}
+.nav button{background:none;color:#0f172a;font-size:18px !important;padding:6px}
 .nav button.aktif{color:#7c3aed}
-.plus{background:#7c3aed !important;color:white !important;width:50px;height:50px;border-radius:50%;font-size:26px;margin-top:-26px}
+.plus{background:#7c3aed !important;color:white !important;width:50px;height:50px;border-radius:50%;font-size:26px !important;margin-top:-26px}
 .section{display:none}.show{display:block}
 table{width:100%;border-collapse:collapse;background:white;border-radius:10px;overflow:hidden;margin-top:8px}
 th,td{border:1px solid #e2e8f0;padding:7px;font-size:12px;text-align:left}
 th{background:#7c3aed;color:white}
 .flex{display:flex;gap:8px}
 #offline-bar{display:none;background:#f59e0b;color:white;text-align:center;padding:7px;font-size:12px;font-weight:bold}
-.kalender-box{background:white;border-radius:16px;padding:14px;margin:8px 0;box-shadow:0 1px 6px rgba(0,0,0,.05)}
+.kalender-box{background:white;border-radius:12px !important;padding:10px !important;margin:8px 0;box-shadow:0 1px 6px rgba(0,0,0,.05)}
 .kal-header-bulan{background:linear-gradient(135deg,#7c3aed,#5b21b6);color:white;text-align:center;padding:8px 6px;border-radius:10px;margin-bottom:10px;line-height:1.4}
 .kal-header-bulan b{font-size:15px}
 .kal-header-bulan span{font-size:11px;opacity:.9;display:block}
@@ -45,14 +45,13 @@ th{background:#7c3aed;color:white}
 .kal-hari{font-size:11px;font-weight:bold;color:#64748b;padding:5px 0}
 .kal-hari.minggu{color:#ef4444 !important}
 .kal-hari.jumat{color:#16a34a !important}
-.kal-tgl{padding:6px 2px 6px;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer;background:#f1f5f9;position:relative;line-height:1.1;min-height:60px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.kal-tgl{padding:4px 2px !important;border-radius:9px !important;font-size:18px;font-weight:bold;cursor:pointer;background:#f1f5f9;position:relative;line-height:1.1;min-height:48px !important;display:flex;flex-direction:column;justify-content:center;align-items:center}
 .kal-tgl.kosong{background:transparent;min-height:0}
 .kal-tgl.hari-ini{background:#f97316;color:white}
 .kal-tgl.dipilih{background:#7c3aed;color:white}
 .kal-tgl.minggu{color:#ef4444 !important;background:#fee2e2}
 .kal-tgl.jumat{color:#16a34a !important}
 .kal-tgl.libur-nasional{background:#ef4444 !important;color:white !important}
-.kal-tgl.libur-nasional .label-libur{font-size:8px;display:block;line-height:1.1;color:#ffe4e6;font-weight:bold}
 .kal-tgl .arab{position:absolute;top:3px;right:5px;font-size:11px;font-weight:bold;color:#0f766e;line-height:1}
 .kal-tgl .masehi{font-size:18px;font-weight:bold;line-height:1;margin-top:6px}
 .kal-tgl .jawa{font-size:9px;display:block;line-height:1.2;color:#334155;font-weight:bold;margin-top:2px}
@@ -71,7 +70,9 @@ th{background:#7c3aed;color:white}
 .dot-spx{background:#ea580c}.dot-sekolah{background:#2563eb}.dot-diniyah{background:#0f766e}.dot-lainnya{background:#64748b}.dot-agenda{background:#ef4444}.dot-libur{background:#a855f7}
 .teks-spx{color:#ea580c;font-weight:bold}.teks-sekolah{color:#2563eb;font-weight:bold}.teks-diniyah{color:#0f766e;font-weight:bold}.teks-lainnya{color:#64748b;font-weight:bold}.teks-agenda{color:#ef4444;font-weight:bold}.teks-libur{color:#a855f7;font-weight:bold}.teks-merah{color:#ef4444;font-weight:bold}
 .backup-box{background:white;border-radius:14px;padding:12px;margin:8px 0;box-shadow:0 1px 6px rgba(0,0,0,.05);border-left:4px solid #2563eb;text-align:left}
-.dashboard-box{background:white;border-radius:12px;padding:8px 10px;margin:0 16px 8px;box-shadow:0 1px 5px rgba(0,0,0,.05);border-left:3px solid #f97316}
+.dashboard-box{background:white;border-radius:9px !important;padding:5px 8px !important;margin:0 12px 5px !important;box-shadow:0 1px 5px rgba(0,0,0,.05);border-left:3px solid #f97316;font-size:12px !important}
+.dashboard-box b{font-size:13px !important}
+.dashboard-box span{font-size:11px !important}
 select.warna{color:white;font-weight:bold;border:none}
 select.warna option{color:black;background:white}
 .btn-panah{background:#7c3aed !important;padding:4px !important;font-size:12px !important;border-radius:50% !important;width:26px;height:26px;display:flex;align-items:center;justify-content:center}
@@ -84,33 +85,40 @@ body.dark table{background:#1e293b;color:white}
 body.dark td{border-color:#334155}
 body.dark .kal-tgl{background:#334155;color:white}
 body.dark .kal-tgl.hari-ini{background:#f97316}
-.sholat-mini{background:linear-gradient(135deg,#0f5132,#198754);color:white;border-radius:12px;padding:7px 9px;margin:-28px 16px 4px;box-shadow:0 2px 8px rgba(0,0,0,.1);font-size:11px}
+.sholat-mini{background:linear-gradient(135deg,#0f5132,#198754);color:white;border-radius:9px !important;padding:4px 7px !important;margin:-24px 12px 3px !important;box-shadow:0 2px 8px rgba(0,0,0,.1);font-size:10px !important}
 .sholat-mini .row1{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
-.sholat-mini .row2{display:flex;justify-content:space-between;gap:3px;margin-top:5px;text-align:center}
-.sholat-mini .row2 div{flex:1;background:rgba(255,255,255,.14);padding:3px 1px;border-radius:6px;line-height:1.3}
-.sholat-mini .row2 b{font-size:11px}
+.sholat-mini .row1 b,.sholat-mini .row1 span{font-size:10px !important}
+.sholat-mini .row2{display:flex;justify-content:space-between;gap:2px !important;margin-top:3px !important;text-align:center;font-size:10px !important}
+.sholat-mini .row2 div{flex:1;background:rgba(255,255,255,.14);padding:2px 1px !important;border-radius:5px !important;line-height:1.2 !important}
+.sholat-mini .row2 b{font-size:10px !important}
 .sholat-mini .row2 .terbit{background:rgba(255,255,255,.28)}
 .sholat-mini .row2 div.aktif-sholat{background:white !important;color:#0f5132 !important;box-shadow:0 0 0 2px #facc15;font-weight:bold;transform:scale(1.05)}
 .neptu-mini{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;margin:10px 0;text-align:left}
 .neptu-mini .isi{font-size:12px;line-height:1.6;color:#475569;margin-top:4px}
-.cuaca-card{background:white;border-radius:12px;padding:9px 11px;margin:2px 16px 4px;box-shadow:0 1px 5px rgba(0,0,0,.05);border-left:3px solid #38bdf8;text-align:left}
-.cuaca-card .c-warn{background:#fee2e2;color:#991b1b;font-size:11px;padding:7px;border-radius:7px;margin-top:4px;line-height:1.4;border-left:4px solid #ef4444;font-weight:bold}
+.cuaca-card{background:white;border-radius:9px !important;padding:5px 8px !important;margin:2px 12px 3px !important;box-shadow:0 1px 5px rgba(0,0,0,.05);border-left:3px solid #38bdf8;text-align:left;font-size:11px !important}
+.cuaca-card .c-warn{background:#fee2e2;color:#991b1b;font-size:10px !important;padding:4px 6px !important;border-radius:6px !important;margin-top:3px !important;line-height:1.4;border-left:4px solid #ef4444;font-weight:bold}
 body.dark .cuaca-card{background:#1e293b;color:#e2e8f0}
-.grafik-udan{margin-top:8px;background:#f0f9ff;border-radius:10px;padding:8px}
-.grafik-bars{display:flex;align-items:flex-end;gap:4px;height:70px}
+.grafik-udan{margin-top:5px !important;background:#f0f9ff;border-radius:8px !important;padding:5px !important}
+.grafik-bars{display:flex;align-items:flex-end;gap:4px;height:55px !important}
 .g-bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
 .g-bar .g-col{width:100%;border-radius:5px 5px 0 0;min-height:4px;display:flex;align-items:flex-start;justify-content:center;color:white;font-size:8px;font-weight:bold;padding-top:2px}
 .g-bar .g-jam{font-size:9px;color:#475569;margin-top:3px;font-weight:bold}
 .g-bar .g-persen{font-size:8px;color:#0369a1;font-weight:bold}
-.cuaca-grid{display:flex;gap:5px;margin-top:4px;text-align:center}
-.cuaca-box{flex:1;padding:5px 3px;border-radius:8px;font-size:10px;line-height:1.3}
-.cuaca-box b{font-size:14px}
+.cuaca-grid{display:flex;gap:3px !important;margin-top:2px !important;text-align:center}
+.cuaca-box{flex:1;padding:2px 2px !important;border-radius:6px !important;font-size:9px !important;line-height:1.2 !important}
+.cuaca-box b{font-size:12px !important}
+#btnGrafik{padding:4px !important;font-size:11px !important;margin-top:2px !important;border-radius:7px !important}
+#pengingatBudal{display:flex;gap:5px !important;margin:2px 12px 3px !important;align-items:center;background:#fffbeb;border:1px solid #fde68a;padding:4px 7px !important;border-radius:8px !important}
+#pengingatBudal span{font-size:16px !important}
+#budalJudul{font-size:11px !important;line-height:1.3 !important}
+#budalKet{font-size:10px !important;line-height:1.3 !important}
+#pengingatBudal button{padding:4px 8px !important;font-size:10px !important;border-radius:6px !important;white-space:nowrap !important}
 </style>
 </head>
 <body>
 <div id="offline-bar">📴 OFFLINE - Data Tersimpan di HP</div>
 <div class="header">
-<div style="display:flex;justify-content:space-between;align-items:flex-start"><div><h2 style="margin:0">Sky Note AI</h2><p style="margin:4px 0;opacity:.8">Halo, Imron J. 👋</p></div><button onclick="toggleGelap()" id="btn-gelap" style="background:white;color:#7c3aed;padding:9px 12px;font-size:17px;border-radius:50%">🌙</button></div>
+<div style="display:flex;justify-content:space-between;align-items:flex-start"><div><h2>Sky Note AI</h2><p style="margin:4px 0;opacity:.8">Halo, Imron J. 👋</p></div><button onclick="toggleGelap()" id="btn-gelap" style="background:white;color:#7c3aed;padding:9px 12px;font-size:17px;border-radius:50%">🌙</button></div>
 <span id="status">Cek...</span><br>
 <button onclick="installApp()" id="btn-install" style="background:#22c55e;display:none;margin-top:8px">📲 INSTALL APLIKASI</button>
 </div>
@@ -135,16 +143,16 @@ body.dark .cuaca-card{background:#1e293b;color:#e2e8f0}
   </div>
   <div style="font-size:9px;color:#94a3b8;margin-top:3px">Update: <span id="jam-update">--:--</span> WIB • <span id="cuacaDetail">-</span></div>
   <div class="c-warn" id="cuacaWarn" style="display:none"></div>
-  <button id="btnGrafik" onclick="toggleGrafik()" style="background:#2563eb;width:100%;margin-top:2px;padding:7px;font-size:12px">📊 LIHAT GRAFIK UDAN 12 JAM ▶️</button>
+  <button id="btnGrafik" onclick="toggleGrafik()" style="background:#2563eb;width:100%">📊 LIHAT GRAFIK UDAN 12 JAM ▶️</button>
   <div id="wrapGrafik" style="display:none"><div class="grafik-udan"><div style="font-size:11px;font-weight:bold;color:#0369a1;margin-bottom:6px">📊 Prediksi Udan 12 Jam</div><div class="grafik-bars" id="grafikUdan">Memuat...</div></div></div>
 </div>
-<div id="pengingatBudal" style="display:flex;gap:6px;margin:2px 16px 4px;align-items:center;background:#fffbeb;border:1px solid #fde68a;padding:8px 10px;border-radius:10px">
-  <span style="font-size:20px">⏰</span>
-  <div style="flex:1;line-height:1.3"><b style="font-size:12px" id="budalJudul">Gak ono jadwal maneh 😎</b><br><span style="font-size:11px;color:#64748b" id="budalKet">Santai, Bosku!</span></div>
-  <button onclick="alert('Semangat budal! 🛵')" style="background:#22c55e;padding:7px 10px;font-size:11px">✅ Wes Budal</button>
+<div id="pengingatBudal">
+  <span>⏰</span>
+  <div style="flex:1;line-height:1.3"><b id="budalJudul">Gak ono jadwal maneh 😎</b><br><span style="color:#64748b" id="budalKet">Santai, Bosku!</span></div>
+  <button onclick="alert('Semangat budal! 🛵')" style="background:#22c55e">✅ Wes Budal</button>
 </div>
 <div id="sec-home" class="section show">
-<div class="dashboard-box" id="dashboard-hari-ini"><b>📅 Jadwal Dino Iki</b><br><span style="font-size:13px">Loading...</span></div>
+<div class="dashboard-box" id="dashboard-hari-ini"><b>📅 Jadwal Dino Iki</b><br><span>Loading...</span></div>
 <div style="padding:0 16px"><input id="judul" placeholder="Judul catatan..."><textarea id="isi" rows="2" placeholder="Tulis catatan..."></textarea></div>
 <div class="card teal" onclick="pindah('kerja')"><div><b>💼 Kerja Harian</b><br><span>SPX (GUDANG), Sekolah, Diniyah</span></div><span class="badge">PUENTING!</span></div>
 <div style="padding:0 16px"><button id="btn-simpan-catatan" onclick="simpan()" style="background:#7c3aed;width:100%">💾 SIMPAN CATATAN</button><button id="btn-batal-edit" onclick="batalEditCatatan()" style="background:#64748b;width:100%;display:none;margin-top:6px">❌ Batal Edit</button></div>
@@ -197,7 +205,7 @@ body.dark .cuaca-card{background:#1e293b;color:#e2e8f0}
 <div style="font-size:54px">👤</div><h3>Imron J.</h3><p>Sky Note AI</p>
 <div class="neptu-mini"><b>🗓️ Weton & Neptu</b><div class="isi" id="neptu-hari-ini">Loading...</div><div style="margin-top:8px"><span style="font-size:12px;color:#64748b">Cek tanggal liyo:</span><input type="date" id="cek-tgl-weton" onchange="cekWetonTanggal()"><div class="isi" id="hasil-weton"></div></div></div>
 <div style="display:flex;gap:8px;justify-content:center"><button onclick="toggleGelap()" style="background:#7c3aed">🌙 Gelap: <span id="label-gelap">Mati</span></button><button onclick="pindah('home')" style="background:#f97316">🏠 Jadwal Dino Iki</button></div>
-<div class="backup-box" style="margin-top:10px"><h3 style="margin:0 0 6px">📤 BACKUP</h3><p style="font-size:12px;margin:0 0 8px"><b>Data:</b> <span id="info-backup">-</span></p><button onclick="downloadBackup()" style="background:#2563eb;width:100%">📤 DOWNLOAD BACKUP</button><button onclick="document.getElementById('file-restore').click()" style="background:#0f766e;width:100%;margin-top:6px">📥 RESTORE</button><input type="file" id="file-restore" accept=".json" style="display:none" onchange="restoreBackup(event)"><button onclick="copyBackup()" style="background:#8b5cf6;width:100%;margin-top:6px">📋 COPY BACKUP</button></div>
+<div class="backup-box" style="margin-top:10px"><h3 style="margin:0 0 6px">📤 BACKUP</h3><p style="font-size:12px;margin:0 0 8px"><b>data:[STRIPPED] <span id="info-backup">-</span></p><button onclick="downloadBackup()" style="background:#2563eb;width:100%">📤 DOWNLOAD BACKUP</button><button onclick="document.getElementById('file-restore').click()" style="background:#0f766e;width:100%;margin-top:6px">📥 RESTORE</button><input type="file" id="file-restore" accept=".json" style="display:none" onchange="restoreBackup(event)"><button onclick="copyBackup()" style="background:#8b5cf6;width:100%;margin-top:6px">📋 COPY BACKUP</button></div>
 <button onclick="hapusSemua()" style="background:#ef4444;width:100%;margin-top:8px">🗑️ Hapus Kabeh Data</button>
 </div>
 </div>
@@ -210,7 +218,6 @@ body.dark .cuaca-card{background:#1e293b;color:#e2e8f0}
 </div>
 <div id="popupCatatan" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:9999" onclick="tutupCatatan()"><div style="background:white;margin:15% 16px 0 16px;padding:20px;border-radius:15px;max-height:70vh;overflow-y:auto" onclick="event.stopPropagation()"><h3 id="popupJudul" style="margin:0 0 10px"></h3><p id="popupIsi" style="line-height:1.7;font-size:15px;white-space:pre-wrap"></p><p id="popupTgl" style="font-size:12px;color:#94a3b8"></p><button onclick="tutupCatatan()" style="background:#ef4444;width:100%">❌ TUTUP</button></div></div>
 <script>
-// === ONLINE LANGSUNG - GAK PAKE SW, GAK PAKE KUNCI OFFLINE ===
 let deferredPrompt;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('btn-install').style.display='block';});
 function installApp(){if(deferredPrompt)deferredPrompt.prompt();else alert("Titik 3 > Tambahkan ke Layar Utama!");}
@@ -270,7 +277,7 @@ loadSholat();setInterval(loadSholat,60000);
 let dashboardOffset=0;
 function geserDashboard(d){dashboardOffset+=d;updateDashboard();}
 function resetDashboard(){dashboardOffset=0;updateDashboard();}
-function updateDashboard(){let base=new Date();base.setDate(base.getDate()+dashboardOffset);let s=base.getFullYear()+'-'+String(base.getMonth()+1).padStart(2,'0')+'-'+String(base.getDate()).padStart(2,'0');let ag=JSON.parse(localStorage.getItem('sky_agenda')||'[]').filter(a=>a.tgl===s||(isLibur(a)&&s>=a.tgl&&s<=(a.tgl_sampai||a.tgl)));let kj=JSON.parse(localStorage.getItem('sky_kerja')||'[]').filter(k=>k.tgl===s);let lib=cekLibur(s);let ln=cekLiburNasional(s);let el=document.getElementById('dashboard-hari-ini');let nama=base.toLocaleString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});let label=dashboardOffset===0?'Jadwal Dino Iki':dashboardOffset===1?'Jadwal Sesuk':dashboardOffset===-1?'Jadwal Wingi':'Jadwal '+nama;let html=`<div style="display:flex;justify-content:space-between;align-items:center"><button class="btn-panah" onclick="geserDashboard(-1)">◀</button><div style="text-align:center;flex:1"><b>📅 ${label}</b><br><span style="font-size:11px;color:#64748b">${nama} • ${getTanggalJawa(s)} ${getNamaBulanJawa(s)} - ${getPasaran(s)}</span></div><button class="btn-panah" onclick="geserDashboard(1)">▶</button></div>`;if(dashboardOffset!==0)html+=`<div style="text-align:center;margin-top:4px"><button onclick="resetDashboard()" style="background:#64748b;padding:5px 10px;font-size:11px">↩️ Balik Dino Iki</button></div>`;if(ln)html+=`<div style="margin-top:6px;background:#fee2e2;padding:6px;border-radius:8px"><b class="teks-merah">🔴 ${ln}</b></div>`;else if(isMinggu(s))html+=`<div style="margin-top:6px;background:#fee2e2;padding:6px;border-radius:8px"><b class="teks-merah">🔴 MINGGU - LIBUR</b></div>`;if(lib.length>0)html+=`<div style="margin-top:6px;background:#faf5ff;padding:6px;border-radius:8px"><b class="teks-libur">🏖️ LIBUR:</b> ${lib.map(l=>l.judul).join(', ')}</div>`;if(ag.length===0&&kj.length===0&&lib.length===0&&!ln&&!isMinggu(s))html+=`<div style="margin-top:6px"><span style="font-size:13px;color:#64748b">Gak ono jadwal. Santai! 😎</span></div>`;else{let ab=ag.filter(a=>!isLibur(a));if(ab.length>0)html+=`<div style="margin-top:6px"><b class="teks-agenda">📅 Agenda:</b><br>${ab.map(a=>`• ${a.jam?a.jam+' - ':''}${a.judul}`).join('<br>')}</div>`;if(kj.length>0)html+=`<div style="margin-top:5px"><b>💼 Kerja:</b><br>${kj.map(k=>`<span class="${kelasTeksKerja(k.jenis)}">• ${k.jenis}</span> (${k.jam}) : ${k.ket}`).join('<br>')}</div>`;}el.innerHTML=html;}
+function updateDashboard(){let base=new Date();base.setDate(base.getDate()+dashboardOffset);let s=base.getFullYear()+'-'+String(base.getMonth()+1).padStart(2,'0')+'-'+String(base.getDate()).padStart(2,'0');let ag=JSON.parse(localStorage.getItem('sky_agenda')||'[]').filter(a=>a.tgl===s||(isLibur(a)&&s>=a.tgl&&s<=(a.tgl_sampai||a.tgl)));let kj=JSON.parse(localStorage.getItem('sky_kerja')||'[]').filter(k=>k.tgl===s);let lib=cekLibur(s);let ln=cekLiburNasional(s);let el=document.getElementById('dashboard-hari-ini');let nama=base.toLocaleString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});let label=dashboardOffset===0?'Jadwal Dino Iki':dashboardOffset===1?'Jadwal Sesuk':dashboardOffset===-1?'Jadwal Wingi':'Jadwal '+nama;let html=`<div style="display:flex;justify-content:space-between;align-items:center"><button class="btn-panah" onclick="geserDashboard(-1)">◀</button><div style="text-align:center;flex:1"><b>📅 ${label}</b><br><span>${nama} • ${getTanggalJawa(s)} ${getNamaBulanJawa(s)} - ${getPasaran(s)}</span></div><button class="btn-panah" onclick="geserDashboard(1)">▶</button></div>`;if(dashboardOffset!==0)html+=`<div style="text-align:center;margin-top:4px"><button onclick="resetDashboard()" style="background:#64748b;padding:5px 10px;font-size:11px">↩️ Balik Dino Iki</button></div>`;if(ln)html+=`<div style="margin-top:6px;background:#fee2e2;padding:6px;border-radius:8px"><b class="teks-merah">🔴 ${ln}</b></div>`;else if(isMinggu(s))html+=`<div style="margin-top:6px;background:#fee2e2;padding:6px;border-radius:8px"><b class="teks-merah">🔴 MINGGU - LIBUR</b></div>`;if(lib.length>0)html+=`<div style="margin-top:6px;background:#faf5ff;padding:6px;border-radius:8px"><b class="teks-libur">🏖️ LIBUR:</b> ${lib.map(l=>l.judul).join(', ')}</div>`;if(ag.length===0&&kj.length===0&&lib.length===0&&!ln&&!isMinggu(s))html+=`<div style="margin-top:6px"><span>Gak ono jadwal. Santai! 😎</span></div>`;else{let ab=ag.filter(a=>!isLibur(a));if(ab.length>0)html+=`<div style="margin-top:6px"><b class="teks-agenda">📅 Agenda:</b><br>${ab.map(a=>`• ${a.jam?a.jam+' - ':''}${a.judul}`).join('<br>')}</div>`;if(kj.length>0)html+=`<div style="margin-top:5px"><b>💼 Kerja:</b><br>${kj.map(k=>`<span class="${kelasTeksKerja(k.jenis)}">• ${k.jenis}</span> (${k.jam}) : ${k.ket}`).join('<br>')}</div>`;}el.innerHTML=html;}
 function pindah(n){document.querySelectorAll('.section').forEach(e=>e.classList.remove('show'));document.getElementById('sec-'+n).classList.add('show');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('aktif'));let btn=document.getElementById('btn-'+n);if(btn)btn.classList.add('aktif');window.scrollTo(0,0);if(n==='kerja')renderKalenderKerja();if(n==='profil'){updateInfoBackup();tampilkanNeptuHariIni();}if(n==='home'){dashboardOffset=0;updateDashboard();}}
 function kumpulkanData(){return{app:'Sky Note AI',catatan:JSON.parse(localStorage.getItem('sky_final')||'[]'),agenda:JSON.parse(localStorage.getItem('sky_agenda')||'[]'),kerja:JSON.parse(localStorage.getItem('sky_kerja')||'[]')};}
 function updateInfoBackup(){let d=kumpulkanData();let el=document.getElementById('info-backup');if(el)el.innerText=`${d.catatan.length} Catatan, ${d.agenda.length} Agenda, ${d.kerja.length} Kerja`;}
@@ -318,7 +325,7 @@ async function loadCuaca(){
   let cache=JSON.parse(localStorage.getItem('sky_cuaca')||'null');
   if(cache)tampilCuaca(cache.data,true);
   if(!navigator.onLine)return;
-  try{let r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code,wind_speed_10m,apparent_temperature&hourly=precipitation_probability&timezone=auto`);let j=await r.json();let data={suhu:Math.round(j.current.temperature_2m),feels:Math.round(j.current.apparent_temperature),kode:j.current.weather_code,udan:j.current.precipitation_probability??0,angin:Math.round(j.current.wind_speed_10m),lembab:j.current.relative_humidity_2m,hourly:j.hourly};localStorage.setItem('sky_cuaca',JSON.stringify({waktu:Date.now(),data:data}));tampilCuaca(data,false);}catch(e){}
+  try{let r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code,wind_speed_10m,apparent_temperature&hourly=precipitation_probability&timezone=auto`);let j=await r.json();let data={suhu:Math.round(j.current.temperature_2m),feels:Math.round(j.current.apparent_temperature),kode:j.current.weather_code,udan:j.current.precipitation_probability??0,angin:Math.round(j.current.wind_speed_10m),lembab:j.current.relative_humidity_2m,hourly:j.hourly};localStorage.setItem('sky_cuaca',JSON.stringify({waktu:Date.now(),data:data}));tampilCuaca(data,[STRIPPED]
 }
 function tampilCuaca(d,isCache){
   let m={0:'Cerah',1:'Cerah Berawan',2:'Mendung',3:'Mendung',45:'Berkabut',51:'Gerimis',61:'Udan Ringan',63:'Udan',65:'Udan Deres',80:'Udan Ringan',81:'Udan',82:'Udan Deres',95:'Udan + Petir'};
