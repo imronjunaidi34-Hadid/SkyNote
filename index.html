@@ -175,9 +175,9 @@ body.dark .jadwal-cuaca.udan{background:#7f1d1d}
 <div id="list"></div>
 </div>
 <div id="sec-cuaca" class="section">
-<div style="padding:0 16px"><h3>🌦️ Cuaca Poncokusumo - SUPER LENGKAP</h3><p style="font-size:12px;color:#64748b;margin:0">Grafik dowo nganti sesuk isuk! Scroll nengen 👉</p></div>
+<div style="padding:0 16px"><h3>🌦️ Cuaca <span id="cuacaNamaH3">Poncokusumo</span> - SUPER LENGKAP</h3><p style="font-size:12px;color:#64748b;margin:0">Grafik dowo nganti sesuk isuk! Scroll nengen 👉</p></div>
 <div class="cuaca-card" id="cuacaCard">
-  <div class="c-judul">🌦️ CUACA PONCOKUSUMO <span id="cuacaOfflineLabel" style="font-size:10px;color:#f59e0b"></span></div>
+  <div class="c-judul">🌦️ CUACA <span id="cuacaNamaCard">PONCOKUSUMO</span> <span id="cuacaOfflineLabel" style="font-size:10px;color:#f59e0b"></span></div>
   <div class="cuaca-grid">
     <div class="cuaca-box" style="background:#f0f9ff"><b id="cuacaSuhu">--°C</b><br><span id="cuacaKondisi">- Memuat...</span><br><span id="cuacaFeels" style="color:#7c3aed;font-weight:bold;font-size:11px">Rasane: --°C</span></div>
     <div class="cuaca-box" style="background:#f0fdf4"><b id="cuacaLembab">--%</b><br>💦 Lembab<br><b id="cuacaAngin">--</b><br>💨 km/jam Angin</div>
@@ -291,7 +291,7 @@ body.dark .jadwal-cuaca.udan{background:#7f1d1d}
   </div>
 </div>
 <script>
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js?v=11').then(()=>console.log('SW OK')); }
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js?v=12').then(()=>console.log('SW OK')); }
 let deferredPrompt;
 window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferredPrompt=e; document.getElementById('btn-install').style.display='block'; });
 function installApp(){ if(deferredPrompt){ deferredPrompt.prompt(); } else { alert("Pencet titik 3 Chrome > Tambahkan ke Layar Utama!"); } }
@@ -333,7 +333,7 @@ function cekWetonTanggal(){ let tglStr = document.getElementById('cek-tgl-weton'
 function isLibur(a){ return (a.kat && a.kat.includes('Libur')) || (a.judul && a.judul.toLowerCase().includes('libur')); }
 function cekLibur(tglStr){ let agenda=JSON.parse(localStorage.getItem('sky_agenda')||'[]'); return agenda.filter(a=>{ if(!isLibur(a)) return false; let dari=a.tgl; let sampai=a.tgl_sampai||a.tgl; return tglStr>=dari && tglStr<=sampai; }); }
 function cekKategoriLibur(){ let kat=document.getElementById('ag-kat').value; document.getElementById('box-sampai').style.display=kat.includes('Libur')?'block':'none'; if(!kat.includes('Libur')) document.getElementById('ag-tgl-sampai').value=''; }
-// === CUACA + JADWAL DADI 1 - FUNGSI BARU ===
+// === CUACA + JADWAL DADI 1 ===
 function getCuacaJam(jamStr, tglStr){
   try{
     if(!jamStr) return null;
@@ -414,23 +414,30 @@ function coretAgenda(i){ let d=JSON.parse(localStorage.getItem('sky_agenda')||'[
 function hapusAgenda(i){ if(!confirm("Hapus agenda iki?")) return; let d=JSON.parse(localStorage.getItem('sky_agenda')||'[]'); d.splice(i,1); localStorage.setItem('sky_agenda',JSON.stringify(d)); loadAgenda(); renderKalenderKerja(); updateDashboard(); }
 function cari(){ let q=document.getElementById('cariInput').value.toLowerCase(); let data=JSON.parse(localStorage.getItem('sky_final')||'[]'); let h=""; data.forEach((n,i)=>{ if(n.judul.toLowerCase().includes(q)||n.isi.toLowerCase().includes(q)){ h+=`<div class="note-card" onclick="bukaCatatan(${i})" style="cursor:pointer"><b>${n.judul}</b><br>${n.isi.slice(0,100)}...<br><small style="color:#8b5cf6;font-weight:bold">👆 Pencet kanggo moco lengkap!</small></div>`; } }); document.getElementById('hasilCari').innerHTML=h||"<p>Gak ketemu</p>"; }
 function hapusSemua(){if(confirm("Hapus kabeh data? PASTIKNO WES BACKUP DISIK!")){localStorage.clear();load();loadAgenda();tampilkanKerja();renderKalenderKerja();updateInfoBackup();updateDashboard();}}
+function updateNamaCuaca(){
+  let nama = (lokasiSholat.nama || 'Lokasi Saiki').split(',')[0].trim();
+  let h3 = document.getElementById('cuacaNamaH3'); if(h3) h3.textContent = nama;
+  let cd = document.getElementById('cuacaNamaCard'); if(cd) cd.textContent = nama.toUpperCase();
+}
 async function loadCuaca(force){
+  updateNamaCuaca();
   let lat = lokasiSholat.lat || -8.0312;
   let lon = lokasiSholat.lon || 112.7800;
   let cache = JSON.parse(localStorage.getItem('sky_cuaca_super')||'null');
   let now = Date.now();
-  if(cache && !force && (now - cache.waktu < 15*60*1000) && cache.lat === lat){
+  let samaLokasi = cache && Math.abs(cache.lat-lat)<0.005 && Math.abs((cache.lon||0)-lon)<0.005;
+  if(samaLokasi && !force && (now - cache.waktu < 15*60*1000)){
     tampilCuaca(cache.data);
     return;
   }
-  if(cache) tampilCuaca(cache.data);
+  if(samaLokasi) tampilCuaca(cache.data);
   if(!navigator.onLine) return;
   try{
     let url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,apparent_temperature,pressure_msl,cloud_cover,visibility&hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m,relative_humidity_2m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,uv_index_max&timezone=auto&forecast_days=3`;
     let r = await fetch(url);
     let j = await r.json();
     let data = { suhu: Math.round(j.current.temperature_2m), feels: Math.round(j.current.apparent_temperature), kode: j.current.weather_code, udan: j.current.precipitation_probability ?? 0, angin: Math.round(j.current.wind_speed_10m), gust: Math.round(j.current.wind_gusts_10m), arah: j.current.wind_direction_10m, lembab: j.current.relative_humidity_2m, tekanan: Math.round(j.current.pressure_msl), awan: j.current.cloud_cover, vis: (j.current.visibility/1000).toFixed(1), hourly: j.hourly, daily: j.daily };
-    localStorage.setItem('sky_cuaca_super', JSON.stringify({waktu: now, lat: lat, data: data}));
+    localStorage.setItem('sky_cuaca_super', JSON.stringify({waktu: now, lat: lat, lon: lon, data: data}));
     tampilCuaca(data);
   }catch(e){
     document.getElementById('cuacaKondisi').textContent = '- Offline';
@@ -438,6 +445,7 @@ async function loadCuaca(force){
 }
 function arahAngin(der){ let a=['Utara','Timur Laut','Timur','Tenggara','Selatan','Barat Daya','Barat','Barat Laut']; return a[Math.round(der/45)%8]+' ('+Math.round(der)+'°)'; }
 function tampilCuaca(d){
+  updateNamaCuaca();
   let mapCuaca = {0:'Cerah',1:'Cerah Berawan',2:'Mendung',3:'Mendung',45:'Berkabut',48:'Berkabut',51:'Gerimis',53:'Gerimis',55:'Gerimis',61:'Udan Ringan',63:'Udan',65:'Udan Deres',71:'Salju',80:'Udan Ringan',81:'Udan',82:'Udan Deres',95:'Udan + Petir'};
   let emojiCuaca = {0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',51:'🌦️',61:'🌧️',63:'🌧️',65:'🌧️',95:'⛈️'};
   let kondisi = mapCuaca[d.kode] || 'Mendung';
